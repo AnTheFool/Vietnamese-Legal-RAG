@@ -1,0 +1,36 @@
+\documentclass[11pt, a4paper]{article}
+\input{config/preamble.tex}
+
+\usepackage{pdfpages}
+\usepackage{shellesc}
+
+\begin{document}
+
+% VnTeX dùng mã T5. Dựng riêng bìa để phần nội dung tiếp tục dùng XeLaTeX.
+\ShellEscape{pdflatex -no-shell-escape -halt-on-error -interaction=batchmode -jobname=hcmut-report-cover config/report-cover.tex || rm -f hcmut-report-cover.pdf}
+\IfFileExists{hcmut-report-cover.pdf}{%
+  \includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{hcmut-report-cover.pdf}%
+}{%
+  \PackageError{report-cover}{Khong tao duoc hcmut-report-cover.pdf}%
+    {Use xelatex -shell-escape and check hcmut-report-cover.log.}%
+}
+\setcounter{page}{1}
+
+\tableofcontents
+\newpage
+
+\input{section/00_abstract}
+\input{section/01_introduction}
+\input{section/02_dataset_eda}
+\input{section/03_methodology}
+\input{section/04_experiments}
+\input{section/05_results_error}
+\input{section/06_demo_reproducibility}
+\input{section/07_conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\input{section/08_appendix}
+
+\end{document}

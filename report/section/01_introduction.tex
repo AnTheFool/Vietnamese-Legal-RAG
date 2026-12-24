@@ -1,0 +1,54 @@
+\section{Mở đầu}
+\subsection{Đặt vấn đề}
+
+Khi thiết kế một hệ thống Question - Answering cho văn bản pháp luật, cần phải đảm bảo 
+hệ thống không chỉ hiểu đúng ý định câu hỏi của người dùng mà còn phải truy tìm chính xác 
+điều khoản quy định trong hàng chục nghìn văn bản quy phạm, từ đó tổng hợp câu trả lời 
+trung thực và có căn cứ \cite{lewis2021retrievalaugmentedgenerationknowledgeintensivenlp}.
+Đặc biệt, trong lĩnh vực pháp lý, phương pháp phân đoạn văn bản dựa trên độ dài ký tự cố 
+định (fixed-size chunking) thường không phù hợp do có thể phá vỡ cấu trúc phân cấp vốn có 
+của các điều, khoản, điểm trong văn bản pháp luật, qua đó làm suy giảm đáng kể hiệu quả và 
+độ chính xác của quá trình truy xuất thông tin 
+\cite{pipitone2024legalbenchragbenchmarkretrievalaugmentedgeneration}.
+
+Trong bài tập lớn này, hệ thống Baseline được xây dựng dựa trên bộ dữ liệu gồm 16440 văn 
+bản pháp luật tiếng Việt và bộ kiểm thử \code{RES} gồm 2745 cặp Question - 
+Answering. Hệ thống Baseline sử dụng kiến trúc \textit{Naive RAG}, tức văn bản được cắt thành 
+các đoạn dài 2000 ký tự, sau đó nhúng đơn lẻ bằng \code{vietnamese-sbert} và sinh câu trả
+lời bằng \code{Qwen1.5-1.8B}. Tuy nhiên, kết quả thực nghiệm vẫn còn khá khiêm tốn với Cosine
+Similarity chỉ bằng $0.4732$ và ROUGE-L chỉ bằng $0.0902$. Nguyên nhân đầu tiên có thể xuất phát
+từ cách chia đoạn cố định làm mất cấu trúc phân cấp vốn có của văn bản pháp luật (chương, điều, 
+khoản), trong khi phần mục lục ở cuối tệp lại đưa thêm nhiễu vào dữ liệu. Hơn nữa, phương pháp 
+tìm kiếm vector đơn thuần còn gặp hạn chế khi khớp các thực thể đặc thù như số hiệu văn 
+bản \cite{gao2024retrievalaugmentedgenerationlargelanguage}. Một hạn chế khác là các mô hình 
+ngôn ngữ có kích thước nhỏ và chưa được tinh chỉnh chỉ thị thường gặp khó khăn khi xử lý các 
+đoạn ngữ cảnh dài, dễ dẫn đến việc bỏ sót thông tin quan trọng và tạo ra câu trả lời chưa thực 
+sự tập trung vào nội dung câu hỏi \cite{liu2023lostmiddlelanguagemodels}. 
+
+\subsection{Mục tiêu và đóng góp}
+
+Từ vấn đề trên, báo cáo này tập trung vào cải tiến đồng thời hai khâu của hệ thống RAG là 
+truy vấn thông tin (Retrieval) và tích hợp ngữ cảnh để sinh câu trả lời (Context Integration \&
+Generation), với ràng buộc mô hình sinh có dưới 4 tỷ tham số. Các đóng góp chính của bài 
+báo cáo bao gồm:
+
+\begin{enumerate}
+    \item \textbf{Biểu diễn tri thức:} Chia văn bản theo cấu trúc pháp lý
+    (Structure-Aware Legal Chunking) và gắn thêm tiêu đề ngữ cảnh
+    (Contextual Header) cho từng đoạn. Cách làm này ưu tiên phân đoạn tại các ranh giới 
+    cấu trúc của văn bản pháp luật cùng thông tin về hiệu lực văn bản
+    \item \textbf{Truy xuất và xếp hạng:} Hệ thống kết hợp tìm kiếm dày đặc
+    (\code{multilingual-e5-base}) với tìm kiếm từ khóa thưa (\code{BM25S}),
+    hợp nhất kết quả bằng Reciprocal Rank Fusion \cite{10.1145/1571941.1572114}.
+    Các ứng viên sau đó được lọc lại bằng bộ xếp hạng chéo \code{bge-reranker-v2-m3} 
+    \cite{chen2025m3embeddingmultilingualitymultifunctionalitymultigranularity}, 
+    và thứ tự các đoạn trong ngữ cảnh được sắp xếp lại để hạn chế việc mô hình bỏ 
+    sót thông tin nằm ở giữa \cite{liu2023lostmiddlelanguagemodels}.
+    \item \textbf{Đánh giá:} Ba cấu hình được so sánh trên cùng 200 câu hỏi lấy mẫu từ tập 
+    RES bằng năm chỉ số tự động. Phép so sánh với Baseline đánh giá mức cải thiện tổng thể, 
+    còn phép so sánh giữa Hybrid và Full RAG đánh giá tác động kết hợp của việc xếp hạng lại 
+    và sắp xếp ngữ cảnh. Các trường hợp dẫn sai văn bản hoặc nhầm phạm vi áp dụng được phân 
+    tích riêng.
+\end{enumerate}
+
+\pagebreak

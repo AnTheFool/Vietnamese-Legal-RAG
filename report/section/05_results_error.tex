@@ -1,0 +1,125 @@
+\section{Kết quả thực nghiệm và phân tích lỗi}
+\subsection{Mức cải thiện của Full RAG so với Baseline}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Kết quả đánh giá của ba cấu hình trên tập RES.}
+    \label{tab:rag-metrics}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.2}
+
+    \begin{tabularx}{\linewidth}{
+        @{} l *{5}{>{\raggedleft\arraybackslash}X} @{}
+    }
+        \toprule
+        \textbf{Cấu hình}
+        & \textbf{Cosine}\newline\textbf{Similarity}
+        & \textbf{Jaccard}\newline\textbf{Similarity}
+        & \textbf{Token}\newline\textbf{Overlap}
+        & \textbf{BLEU-1}
+        & \textbf{ROUGE-L} \\
+        \midrule
+        Baseline & 0,4732 & 0,1013 & 0,1080 & 0,0735 & 0,0902 \\
+        Hybrid   & 0,6635 & 0,2133 & 0,1527 & 0,0655 & 0,1548 \\
+        Full RAG & 0,6802 & 0,2224 & 0,1640 & 0,0758 & 0,1622 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Phép so sánh thứ nhất đánh giá mức thay đổi khi thay toàn bộ Baseline bằng hệ thống đề xuất. 
+Trên cùng 200 câu hỏi, Full RAG đạt Cosine Similarity trung bình 0,6802 so với 0,4732 của Baseline. 
+Mức cải thiện cũng xuất hiện rõ ở các chỉ số từ vựng: Jaccard tăng từ 0,1013 lên 0,2224, Token 
+Overlap tăng từ 0,1080 lên 0,1640 và ROUGE-L tăng từ 0,0902 lên 0,1622. Xét riêng ROUGE-L, 168 
+trong 200 câu hỏi có điểm cao hơn sau khi thay Baseline bằng Full RAG, tương ứng 84\% tập đánh giá. Riêng BLEU-1 chỉ tăng nhẹ từ 
+0,0735 lên 0,0758 do đặc thù đáp án tham chiếu của RES rất dài (trung vị 308 từ) trong khi hệ 
+thống giới hạn đầu ra súc tích trong 150 token, khiến hệ số phạt độ ngắn làm kìm hãm điểm số. 
+Các chênh lệch này phản ánh kết quả tổng hợp của những thay đổi về phân đoạn, truy xuất, 
+lựa chọn ngữ cảnh và mô hình sinh.
+
+\subsection{Ảnh hưởng của việc xếp hạng lại và sắp xếp ngữ cảnh}
+
+Khi giữ nguyên bộ sinh và danh sách 25 ứng viên sau RRF, Full RAG đạt điểm trung bình cao 
+hơn Hybrid ở cả năm chỉ số. Cosine Similarity tăng từ 0,6635 lên 0,6802, ROUGE-L từ 0,1548 
+lên 0,1622 và BLEU-1 từ 0,0655 lên 0,0758. Trên mẫu đánh giá này, việc chấm lại ứng viên và 
+bố trí lại ba đoạn trong ngữ cảnh do đó mang lại mức tăng bổ sung so với việc lấy trực tiếp 
+ba đoạn đứng đầu theo RRF.
+
+BLEU-1 có diễn biến khác với bốn chỉ số còn lại. Điểm trung bình giảm từ 0,0735 ở Baseline 
+xuống 0,0655 ở Hybrid, sau đó tăng lên 0,0758 ở Full RAG. Mức chênh lệch cuối cùng so với 
+Baseline chỉ đạt 0,0023. Đối chiếu từng câu còn cho thấy Full RAG có BLEU-1 cao hơn ở 83 
+câu và thấp hơn ở 117 câu. Như vậy, một số trường hợp tăng điểm với biên độ đủ lớn đã bù cho 
+số lượng trường hợp giảm điểm nhiều hơn.
+
+Độ dài câu sinh giúp giải thích một phần kết quả này. Trên chính mẫu đánh giá, sau bước chuẩn 
+hóa từ vựng ở mục 4.2, đáp án RES có độ dài trung vị 292,5 token. Giá trị tương ứng của 
+Baseline, Hybrid và Full RAG lần lượt là 145,5, 79 và 86,5 token. Có tới 197 trong 200 câu trả 
+lời của Full RAG ngắn hơn đáp án nên chịu hệ số phạt độ dài của BLEU-1. Vì vậy, khi diễn giải 
+điểm BLEU-1, cần xét đồng thời mức trùng khớp unigram và độ dài câu sinh.
+
+\subsection{Phân tích sai lệch về văn bản và phạm vi áp dụng}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Đối chiếu câu trả lời của Full RAG với đáp án tham chiếu
+             và điểm ROUGE-L trên hai mẫu trong tập RES.}
+    \label{tab:full-rag-case-analysis}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.15}
+
+    \begin{tabularx}{\linewidth}{
+        @{}
+        >{\hsize=1.08\hsize\linewidth=\hsize\raggedright\arraybackslash}X
+        >{\hsize=0.87\hsize\linewidth=\hsize\raggedright\arraybackslash}X
+        >{\hsize=1.05\hsize\linewidth=\hsize\raggedright\arraybackslash}X
+        r r
+        @{}
+    }
+        \toprule
+        & & & \multicolumn{2}{c@{}}{\textbf{ROUGE-L}} \\
+        \cmidrule(l){4-5}
+        \textbf{Câu hỏi}\newline (rút gọn)
+        & \textbf{Đáp án tham chiếu}\newline (RES)
+        & \textbf{Câu trả lời của Full RAG}\newline (rút gọn)
+        & \textbf{Baseline}
+        & \textbf{Full RAG} \\
+        \midrule
+
+        \textbf{Mẫu 3.} Khi nào thẻ giám định viên tư pháp trong lĩnh vực
+        tiền tệ và ngân hàng được cấp hoặc thu hồi?
+        & Dẫn Điều~8 Thông tư \textbf{14/2020/TT-NHNN}.
+        & Dẫn Thông tư \textbf{11/2022/TT-BYT} và trình bày việc cấp thẻ
+          cho giám định viên pháp y.
+        & 0,0906 & \textbf{0,4726} \\
+
+        \addlinespace[6pt]
+
+        \textbf{Mẫu 97.} Dịch vụ thanh toán ủy nhiệm chi được định nghĩa
+        và thực hiện như thế nào theo Thông tư 15/2024/TT-NHNN?
+        & Nêu định nghĩa tại \textbf{khoản~3 Điều~3} và trình bày
+          các yêu cầu liên quan.
+        & Báo rằng các trích đoạn chưa đề cập đến thông tư được hỏi
+          và yêu cầu bổ sung căn cứ.
+        & 0,0594 & \textbf{0,0271} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Ở mẫu 3, Full RAG sử dụng đúng các cụm từ liên quan đến việc cấp thẻ giám định viên, nhưng 
+chuyển phạm vi áp dụng từ lĩnh vực ngân hàng sang lĩnh vực pháp y. Vì vậy, mức tăng ROUGE-L 
+vẫn đi kèm với một sai lệch có tính quyết định đối với câu hỏi. Ở mẫu 97, hệ thống báo thiếu 
+căn cứ và bỏ ngỏ cả định nghĩa lẫn quy trình mà người dùng yêu cầu. Tệp kết quả chỉ lưu câu 
+trả lời cuối, nên chưa đủ bằng chứng để xác định liệu bước truy xuất đã bỏ sót văn bản hay mô 
+hình sinh chưa khai thác được thông tin trong các đoạn đầu vào.
+
+Trường hợp có mức tăng ROUGE-L lớn nhất liên quan đến câu hỏi về mẫu phiếu đánh giá đề xuất 
+nhiệm vụ khoa học và công nghệ áp dụng từ ngày 16/10/2024. Đáp án RES nêu Mẫu số 02, Phụ lục 2, 
+Thông tư 45/2024/TT-NHNN. Full RAG lại trả lời Phụ lục B2.1-PDX, Thông tư 13/2016/TT-BKHCN. 
+Dù vậy, ROUGE-L vẫn tăng từ 0,0382 ở Baseline lên 0,4246 ở Full RAG. Câu sinh sử dụng nhiều cụm 
+từ đúng chủ đề như “phiếu đánh giá” và “đề xuất nhiệm vụ khoa học và công nghệ”, trong khi hai 
+chi tiết quyết định câu trả lời là mã biểu mẫu và số hiệu văn bản đều khác đáp án. Trường hợp 
+này cho thấy vì sao kết quả đối sánh tự động cần đi kèm với việc kiểm tra trực tiếp các định 
+danh pháp lý.
+
+\pagebreak

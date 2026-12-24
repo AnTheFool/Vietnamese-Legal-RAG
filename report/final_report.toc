@@ -1,0 +1,24 @@
+\babel@toc {vietnamese}{}\relax 
+\contentsline {section}{\numberline {1}Mở đầu}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Đặt vấn đề}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Mục tiêu và đóng góp}{3}{subsection.1.2}%
+\contentsline {section}{\numberline {2}Khám phá và tiền xử lý dữ liệu}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Đặc trưng kho văn bản luật và tập \texttt {RES}}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Phân đoạn theo cấu trúc pháp lý (Structure-Aware Legal Chunking) và tiêu đề ngữ cảnh (Contextual Header)}{5}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Phương pháp đề xuất}{7}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Tổng quan kiến trúc hệ thống}{7}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Truy xuất lai và hợp nhất thứ hạng bằng RRF}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Xếp hạng lại bằng cross-encoder và sắp xếp ngữ cảnh}{8}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Sinh câu trả lời dựa trên ngữ cảnh truy xuất}{8}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Thiết lập thực nghiệm và các chỉ số đánh giá}{9}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Môi trường triển khai và thiết kế đối chứng}{9}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Lấy mẫu dữ liệu và các chỉ số đánh giá}{9}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Kết quả thực nghiệm và phân tích lỗi}{11}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Mức cải thiện của Full RAG so với Baseline}{11}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Ảnh hưởng của việc xếp hạng lại và sắp xếp ngữ cảnh}{11}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Phân tích sai lệch về văn bản và phạm vi áp dụng}{11}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Minh họa hệ thống và quy trình tái lập}{13}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Minh họa quá trình hỏi-đáp}{13}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Quy trình tái lập}{13}{subsection.6.2}%
+\contentsline {section}{\numberline {7}Kết luận và hướng phát triển}{14}{section.7}%
+\contentsline {section}{Phụ lục}{16}{section*.11}%

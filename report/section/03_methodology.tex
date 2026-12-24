@@ -1,0 +1,70 @@
+\section{Phương pháp đề xuất}
+\subsection{Tổng quan kiến trúc hệ thống}
+
+Từ 378851 đoạn văn bản thu được ở phần tiền xử lý, hệ thống xây dựng hai chỉ mục trên cùng nội 
+dung đã gắn tiêu đề ngữ cảnh. Chỉ mục FAISS lưu vector biểu diễn từng đoạn, còn chỉ mục BM25S 
+phục vụ tìm kiếm theo từ khóa. Cả hai sử dụng cùng mã định danh cho mỗi đoạn, nhờ đó hệ thống 
+có thể nhận ra một đoạn xuất hiện trong kết quả của cả hai nhánh.
+
+Khi người dùng đặt câu hỏi, hệ thống truy xuất trên hai chỉ mục và hợp nhất kết quả bằng 
+Reciprocal Rank Fusion (RRF). Hai cấu hình thực nghiệm khác nhau ở cách chọn ngữ cảnh sau 
+bước này. Cấu hình \textit{Hybrid} đưa ba đoạn đứng đầu theo RRF vào mô hình sinh. Cấu hình 
+\textit{Full RAG} chấm lại 25 ứng viên, chọn ba đoạn có điểm cao nhất và điều chỉnh thứ tự của 
+chúng trong đầu vào. Cả hai cấu hình đều dùng cùng câu hỏi gốc, cùng mẫu chỉ dẫn và cùng mô 
+hình sinh. Hình~\ref{fig:system-architecture} mô tả quy trình của cấu hình Full RAG.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        box/.style={rectangle, rounded corners=3pt, draw=primaryblue,
+            fill=lightgraybg, align=center, text width=2.9cm,
+            minimum height=1.05cm, inner sep=3pt, font=\small},
+        arrow/.style={->, >=stealth, thick, draw=primaryblue}
+    ]
+        \node[box] (chunks) at (0,0) {Đoạn văn bản\\và tiêu đề ngữ cảnh};
+        \node[box] (indices) at (3.7,0) {Hai chỉ mục\\FAISS và BM25S};
+        \node[box] (query) at (0,-1.65) {Câu hỏi\\người dùng};
+        \node[box] (fusion) at (3.7,-1.65) {Truy xuất lai\\và hợp hạng RRF};
+        \node[box] (rerank) at (7.4,-1.65) {Chấm lại 25 đoạn\\bằng cross-encoder};
+        \node[box] (prompt) at (3.7,-3.45) {Tạo prompt từ câu hỏi\\và ba đoạn đã chọn};
+        \node[box] (answer) at (3.7,-5.05) {Qwen2.5-3B-Instruct\\sinh câu trả lời};
+
+        \draw[arrow] (chunks) -- (indices);
+        \draw[arrow] (indices) -- (fusion);
+        \draw[arrow] (query) -- (fusion);
+        \draw[arrow] (fusion) -- (rerank);
+        \draw[arrow] (rerank.south) |- (prompt.east);
+        \draw[arrow] (query.south) |- (prompt.west);
+        \draw[arrow] (prompt) -- (answer);
+    \end{tikzpicture}
+    \caption{Kiến trúc của cấu hình Full RAG trong hệ thống hỏi--đáp pháp luật Việt Nam.}
+    \label{fig:system-architecture}
+\end{figure}
+
+\subsection{Truy xuất lai và hợp nhất thứ hạng bằng RRF}
+
+Các câu hỏi trong tập RES có thể chứa số hiệu văn bản, thuật ngữ chuyên ngành hoặc lời mô tả một tình huống pháp lý. Vì vậy, hệ thống kết hợp tìm kiếm từ khóa và tìm kiếm ngữ nghĩa trên cùng một câu hỏi \(q\). Ở nhánh từ khóa, BM25S xếp hạng các đoạn theo những từ xuất hiện trong truy vấn, có xét tần suất của từ và độ dài đoạn. Do tiêu đề ngữ cảnh cũng được lập chỉ mục, các từ trong số hiệu và trích yếu có thể tham gia đối sánh ngay cả khi chúng vắng mặt trong phần nội dung của đoạn. Ở nhánh ngữ nghĩa, mô hình \code{intfloat/multilingual-e5-base} mã hóa riêng câu hỏi và từng đoạn văn bản thành vector. Cách kết hợp tín hiệu từ vựng và ngữ nghĩa này thuộc hướng truy xuất lai trong RAG~\cite{gao2024retrievalaugmentedgenerationlargelanguage}.
+
+Các vector được chuẩn hóa theo chuẩn \(L_2\). Với hai vector đơn vị \(u,v\), bình phương khoảng cách Euclid thỏa mãn \(\lVert u-v\rVert_2^2=2-2u^\top v\). Do đó, tìm các vector gần nhất bằng khoảng cách L2 trong FAISS cho thứ tự tương đương với xếp hạng theo độ tương đồng cosine giảm dần. Mỗi nhánh trả về 25 đoạn văn bản.
+
+Hai danh sách kết quả được hợp nhất bằng RRF~\cite{10.1145/1571941.1572114}. Gọi \(L_j(q)\) là danh sách kết quả của nhánh \(j\), với \(j\in\{\mathrm{dense},\mathrm{BM25}\}\), và \(r_j(d\mid q)\) là thứ hạng của đoạn \(d\) trong danh sách đó, bắt đầu từ 1. Điểm hợp hạng được tính bằng
+\begin{equation}
+    s_{\mathrm{RRF}}(d\mid q)
+    = \sum_{j:\,d\in L_j(q)} \frac{1}{k+r_j(d\mid q)},
+    \qquad k=60.
+\end{equation}
+Một đoạn xuất hiện ở cả hai danh sách nhận hai số hạng, còn đoạn chỉ xuất hiện ở một nhánh nhận một số hạng. Hệ thống sắp các đoạn trong hợp của hai danh sách theo điểm RRF giảm dần và giữ lại 25 ứng viên đầu tiên.
+
+\subsection{Xếp hạng lại bằng cross-encoder và sắp xếp ngữ cảnh}
+
+Ở cấu hình Full RAG, mỗi ứng viên được ghép với câu hỏi gốc thành một cặp \((q,d_i)\) và đưa vào mô hình \code{BAAI/bge-reranker-v2-m3}. Cross-encoder đọc đồng thời câu hỏi và đoạn văn bản để tính điểm liên quan \(s(q,d_i)\). Nhờ đó, bước chọn ngữ cảnh xét trực tiếp nội dung từng cặp sau khi RRF đã thu hẹp phạm vi tìm kiếm. Hệ thống sắp 25 ứng viên theo điểm liên quan giảm dần và giữ ba đoạn đứng đầu, ký hiệu lần lượt là \(d_{(1)}, d_{(2)}, d_{(3)}\).
+
+Vị trí của bằng chứng trong ngữ cảnh là cơ sở cho bước sắp xếp cuối cùng. Trong các thí nghiệm về ngữ cảnh dài, Liu và cộng sự ghi nhận hiệu năng có thể giảm khi thông tin cần thiết nằm ở giữa đầu vào~\cite{liu2023lostmiddlelanguagemodels}. Dựa trên quan sát này, hệ thống đặt đoạn có điểm cao nhất ở đầu khối ngữ cảnh, đoạn đứng thứ hai ở cuối và đoạn còn lại ở giữa. Thứ tự đưa vào prompt vì vậy là \([d_{(1)},d_{(3)},d_{(2)}]\). Phép so sánh giữa Hybrid và Full RAG đo tác động kết hợp giữa Hybrid và Full RAG đo tác động kết hợp của việc chấm lại ứng viên và sắp xếp ba đoạn đã chọn.
+
+\subsection{Sinh câu trả lời dựa trên ngữ cảnh truy xuất}
+
+Mô hình sinh được sử dụng là \code{Qwen/Qwen2.5-3B-Instruct}, một mô hình đã được tinh chỉnh để thực hiện chỉ dẫn và đáp ứng giới hạn dưới 4 tỷ tham số của đề bài. Để mô hình có thể viện dẫn từng nguồn, hệ thống đánh số ba đoạn theo đúng thứ tự xuất hiện trong prompt. Mỗi đoạn gồm tiêu đề ngữ cảnh nếu có và phần nội dung quy phạm. Khối trích đoạn được đặt trước câu hỏi gốc trong thông điệp người dùng, sau đó hệ thống dùng mẫu hội thoại (\textit{chat template}) của Qwen để định dạng đầu vào.
+
+Thông điệp hệ thống hướng dẫn mô hình chỉ sử dụng thông tin trong các trích đoạn, giữ đúng thuật ngữ pháp lý, số hiệu văn bản và điều khoản khi viện dẫn, đồng thời trả lời trực tiếp vào câu hỏi. Như vậy, chẳng hạn khi người dùng hỏi về một thời hạn, mô hình nhận được cả yêu cầu cần giải đáp lẫn các đoạn để đối chiếu con số và mốc tính thời hạn. Đầu vào sau định dạng được giới hạn ở 2048 token. Mô hình sinh tối đa 150 token bằng giải mã tham lam với hệ số phạt lặp 1,05.
+
+\pagebreak

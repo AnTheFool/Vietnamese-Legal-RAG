@@ -1,0 +1,33 @@
+\section{Minh họa hệ thống và quy trình tái lập}
+\subsection{Minh họa quá trình hỏi-đáp}
+
+Notebook \code{04_final_demo.ipynb} hiển thị câu trả lời cùng số hiệu văn bản, lĩnh vực, 
+tình trạng hiệu lực và điểm xếp hạng của ba trích đoạn được chọn. Trong hai ví dụ về khen 
+thưởng ngành Bưu điện, hệ thống truy xuất các đoạn thuộc Thông tư 01/1999/TCBĐ-TT để trả lời 
+câu hỏi về tiêu chuẩn xét danh hiệu và thời hạn nộp hồ sơ. Đầu ra đầy đủ của hai trường hợp này 
+được trình bày tại Phụ lục A.
+
+Với câu hỏi về tiền lương làm việc ban đêm, hệ thống trả lời "ít nhất 30\%" và viện dẫn trích 
+đoạn 1 và 3. Tuy nhiên, cả ba nguồn hiển thị đều mang nhãn hết hiệu lực trong kho dữ liệu. 
+Trường hợp này cho thấy giá trị của việc hiển thị nguồn ngay cạnh câu trả lời: người đọc có 
+thể xác định văn bản cần đối chiếu và nhận ra rằng thời điểm áp dụng vẫn cần được kiểm tra.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/image.png}
+    \caption{Câu trả lời về tiền lương làm việc ban đêm và tình trạng hiệu lực của ba nguồn truy xuất theo dữ liệu trong kho}
+\end{figure}
+
+\subsection{Quy trình tái lập}
+
+Để tái lập từ dữ liệu gốc, đặt các tệp văn bản luật trong \code{data/raw/export_1/} và tập RES 
+tại \code{data/raw/RES.xlsx}. Từ thư mục \code{notebooks/}, chạy notebook 01 để tạo dữ liệu 
+Parquet, sau đó chạy notebook 02 để xây dựng chỉ mục FAISS và BM25S. Khi đã có các tài 
+nguyên này, có thể chạy trực tiếp notebook 04 và nhập câu hỏi mới qua hàm \code{ask_legal_bot()}.
+
+Để tái lập bảng điểm ở phần 5, chạy notebook 03 trên mẫu 200 cặp hỏi-đáp với \code{seed = 42}. 
+Kết quả báo cáo tương ứng với lượt sinh từng câu ở cuối notebook. Điểm trung bình được lưu 
+trong \code{results/metrics_comparison.csv}, còn ba tệp \code{*_details.csv} cho phép đối chiếu 
+từng dự đoán với đáp án RES.
+
+\pagebreak

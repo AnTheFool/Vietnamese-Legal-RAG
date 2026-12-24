@@ -1,0 +1,45 @@
+% Biên dịch tự động từ final_report.tex. Chạy từ thư mục gốc của project.
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage{graphicx}
+\usepackage{eso-pic}
+\pagestyle{empty}
+
+% Font và cỡ chữ đo trên trang 1 của PDF mẫu.
+\font\schoolface=vnr12 at 14.4pt
+\font\facultyface=vnbx12 at 14.4pt
+\font\courseface=vnbx12 at 17.28pt
+\font\titleface=vnbx12 at 19pt
+\font\detailface=vnr12 at 12pt
+
+% Tọa độ tính bằng bp, gốc ở góc trên trái của tờ A4.
+\newcommand{\centerlineat}[2]{\put(297.64,-#1){\makebox[0pt][c]{#2}}}
+\newcommand{\detailrow}[3]{%
+  \put(262,-#1){\makebox[0pt][r]{\detailface #2}}%
+  \put(298,-#1){\makebox[0pt][l]{\detailface #3}}}
+\newcommand{\coverrule}[1]{\put(56.69,-#1){\rule{170mm}{0.4pt}}}
+
+\begin{document}
+\AddToShipoutPictureFG*{\AtPageUpperLeft{%
+  \setlength{\unitlength}{1bp}%
+  \centerlineat{72.98}{\schoolface ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH}
+  \centerlineat{93.05}{\schoolface TRƯỜNG ĐẠI HỌC BÁCH KHOA}
+  \centerlineat{112.70}{\facultyface KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
+  \centerlineat{260}{\includegraphics[height=130bp]{figures/HCMUT_official_logo.png}}
+
+  \centerlineat{342}{\courseface MÔ HÌNH NGÔN NGỮ LỚN}
+  \coverrule{367}
+  \centerlineat{415.35}{\courseface BÀI TẬP LỚN}
+  \centerlineat{457.79}{\titleface HỆ THỐNG HỎI -- ĐÁP VĂN BẢN PHÁP LUẬT}
+  \centerlineat{486.74}{\titleface TIẾNG VIỆT DỰA TRÊN KIẾN TRÚC HYBRID RAG}
+  \centerlineat{515.70}{\titleface VÀ CROSS-ENCODER RERANKING}
+  \coverrule{544.65}
+
+  \detailrow{610}{Giảng viên hướng dẫn:}{PGS.TS. Quản Thành Thơ}
+  \detailrow{631.82}{Học viên thực hiện:}{Đoàn Nguyễn Bảo An}
+  \detailrow{653.64}{Mã số học viên:}{2670194}
+  \centerlineat{760.90}{\detailface THÀNH PHỐ HỒ CHÍ MINH -- 11/2026}
+}}
+\null
+\end{document}

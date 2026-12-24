@@ -1,0 +1,14 @@
+\section*{Tóm tắt}
+
+Báo cáo trình bày một hệ thống hỏi--đáp pháp luật Việt Nam sử dụng sinh tăng cường truy xuất 
+(Retrieval-Augmented Generation, RAG). Từ 16.439 văn bản, hệ thống tạo 378851 đoạn theo cấu 
+trúc pháp lý và bổ sung thông tin định danh trước khi lập chỉ mục. Với mỗi câu hỏi, hệ thống 
+kết hợp kết quả tìm kiếm từ khóa và tìm kiếm ngữ nghĩa, sau đó dùng cross-encoder để chọn ba 
+đoạn làm căn cứ cho Qwen2.5-3B-Instruct sinh câu trả lời. Trên cùng 200 cặp hỏi--đáp lấy từ tập 
+RES, cấu hình đầy đủ đạt điểm trung bình cao nhất trong ba cấu hình ở cả năm chỉ số. So với 
+Baseline, độ tương đồng cosine tăng từ 0,4732 lên 0,6802 và ROUGE-L tăng từ 0,0902 lên 0,1622, 
+trong khi BLEU-1 chỉ tăng 0,0023 điểm. Đối chiếu từng câu cho thấy mô hình vẫn có thể dẫn sai 
+số hiệu hoặc nhầm phạm vi áp dụng dù điểm tương đồng tăng. Kết quả này cho thấy việc đánh giá 
+câu trả lời pháp lý cần xét thêm độ chính xác của căn cứ được viện dẫn.
+
+\pagebreak

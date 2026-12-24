@@ -1,0 +1,44 @@
+paths:
+  raw_docs_dir: "data/raw/export_1"
+  res_file: "data/raw/RES.xlsx"
+  processed_dir: "data/processed"
+  metadata_file: "data/processed/documents_metadata.parquet"
+  chunks_file: "data/processed/legal_chunks.parquet"
+  artifacts_dir: "artifacts"
+  faiss_dir: "artifacts/faiss_bge_m3"
+  bm25_dir: "artifacts/bm25_index"
+  results_dir: "results"
+  figures_dir: "figures"
+
+chunking:
+  chunk_size: 1000          
+  chunk_overlap: 150        
+  min_chunk_length: 80      
+  add_context_header: true  
+
+models:
+  retrieval_embedding: "intfloat/multilingual-e5-base"
+  eval_embedding: "keepitreal/vietnamese-sbert"
+  reranker: "BAAI/bge-reranker-v2-m3"
+  llm: "Qwen/Qwen2.5-3B-Instruct"
+  device: "cuda"
+  use_fp16: true
+  load_in_4bit: true
+  embed_batch_size: 64
+
+retrieval:
+  top_k_dense: 25           
+  top_k_bm25: 25            
+  rrf_k: 60                 
+  top_k_rerank: 25          
+  top_k_final: 3      
+  reorder_lost_in_middle: true
+
+generation:
+  max_new_tokens: 150
+  temperature: 0.0
+  repetition_penalty: 1.05
+
+evaluation:
+  sample_size: 200
+  random_seed: 42

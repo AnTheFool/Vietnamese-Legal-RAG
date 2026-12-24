@@ -1,0 +1,86 @@
+\section{Thiết lập thực nghiệm và các chỉ số đánh giá}
+\subsection{Môi trường triển khai và thiết kế đối chứng}
+
+Nghiên cứu đánh giá ba cấu hình Baseline, Hybrid và Full RAG thông qua hai phép so sánh bổ 
+trợ nhau. Phép so sánh thứ nhất, giữa Baseline và Full RAG, nhằm đo mức cải thiện tổng thể 
+của hệ thống đề xuất, vốn bao gồm các thay đổi về cách phân đoạn văn bản, phương thức truy 
+xuất, mẫu chỉ dẫn và mô hình sinh. Phép so sánh thứ hai, giữa Hybrid và Full RAG, tập trung 
+riêng vào khâu lựa chọn ngữ cảnh. Với mỗi câu hỏi, cả hai cấu hình đều nhận cùng một danh 
+sách 25 đoạn ứng viên sau bước hợp hạng RRF. Hybrid lấy trực tiếp ba đoạn đứng đầu danh sách 
+này, trong khi Full RAG chấm điểm lại toàn bộ ứng viên bằng cross-encoder, chọn ba đoạn có 
+điểm cao nhất và sắp xếp chúng vào ngữ cảnh theo thứ tự hạng 1-3-2. Do đó, chênh lệch kết quả 
+giữa hai cấu hình phản ánh tác động kết hợp của việc xếp hạng lại và việc thay đổi thứ tự các 
+đoạn.
+
+Về điều kiện thực nghiệm, các thí nghiệm được thực hiện trên GPU NVIDIA GeForce RTX 3050 Laptop 
+với 4 GB VRAM. Để phù hợp với giới hạn bộ nhớ này, hệ thống tiến hành chuẩn bị trước ngữ cảnh 
+cho toàn bộ câu hỏi ở cả hai cấu hình cải tiến, sau đó giải phóng các mô hình truy xuất và xếp 
+hạng lại rồi mới nạp Qwen2.5-3B-Instruct. Trọng số của mô hình sinh được lượng tử hóa 4-bit 
+theo định dạng NF4, còn các phép tính trung gian sử dụng độ chính xác FP16. Kết quả báo cáo 
+được thu thập từ lượt sinh theo từng câu hỏi. Trong lượt chạy này, Hybrid và Full RAG dùng 
+chung mẫu chỉ dẫn, chiến lược giải mã tham lam, giới hạn đầu vào 2.048 token và độ dài sinh 
+tối đa 150 token. Việc cố định các điều kiện sinh như vậy cho phép tách riêng và đối chiếu ảnh 
+hưởng của nội dung cũng như thứ tự ba đoạn ngữ cảnh trên cùng một câu hỏi.
+
+\subsection{Lấy mẫu dữ liệu và các chỉ số đánh giá}
+
+Sau khi loại bỏ các bản ghi thiếu câu hỏi hoặc đáp án, tập RES gồm 2.745 cặp hỏi-đáp hợp lệ. 
+Từ tập này, 200 cặp được chọn ngẫu nhiên với hạt giống cố định bằng 42. Cả ba cấu hình sử dụng 
+cùng danh sách câu hỏi và đáp án tham chiếu. Với mỗi chỉ số, điểm được tính riêng cho từng cặp 
+câu trả lời dự đoán và đáp án tham chiếu, sau đó lấy trung bình cộng trên 200 cặp. Cách đánh 
+giá này cũng cho phép đối chiếu trực tiếp câu trả lời của các cấu hình trong phần phân tích lỗi.
+
+Với mỗi cặp gồm câu trả lời dự đoán $\hat{y}$ và đáp án tham chiếu $y$,
+\textit{Cosine Similarity} đo mức độ tương đồng ngữ nghĩa giữa hai câu.
+Ký hiệu $\mathbf{e}_{\hat{y}}$ và $\mathbf{e}_y$ là các vector tương ứng
+do Vietnamese-SBERT mã hóa, điểm cosine được tính bằng
+\[
+    \operatorname{CosineSim}(\hat{y},y)
+    = \frac{\mathbf{e}_{\hat{y}}^\top \mathbf{e}_y}
+           {\lVert \mathbf{e}_{\hat{y}} \rVert_2
+            \lVert \mathbf{e}_y \rVert_2}.
+\]
+
+Ở mức từ vựng, hai câu được chuyển về chữ thường, loại dấu câu và tách
+theo khoảng trắng. \textit{Jaccard Similarity} đo mức trùng khớp giữa
+hai tập token phân biệt $T_{\hat{y}}$ và $T_y$:
+\[
+    \operatorname{Jaccard}(\hat{y},y)
+    = \frac{|T_{\hat{y}}\cap T_y|}{|T_{\hat{y}}\cup T_y|}.
+\]
+
+Để đo mức độ bao phủ đáp án tham chiếu, \textit{Token Overlap} xét thêm
+số lần xuất hiện của từng token. Gọi $I$ là tổng số token khớp, trong đó
+mỗi token được tính theo số lần xuất hiện ít hơn giữa hai câu. Token Overlap 
+được tính bằng tỷ lệ giữa \(I\) và số token của đáp án tham chiếu
+\[
+    \operatorname{TokenOverlap}(\hat{y},y) = \frac{I}{|y|}.
+\]
+
+Cùng sử dụng số token khớp $I$, \textit{BLEU-1} lấy độ dài câu dự đoán
+làm mẫu số và áp dụng hệ số phạt khi câu dự đoán ngắn hơn đáp án:
+\[
+    \operatorname{BLEU\text{-}1}(\hat{y},y)
+    = \frac{I}{|\hat{y}|}
+      \min\!\left\{1,\exp\!\left(1-\frac{|y|}{|\hat{y}|}\right)\right\}.
+\]
+
+Cuối cùng, \textit{ROUGE-L} xét cả thứ tự xuất hiện của các token thông qua
+độ dài dãy con chung dài nhất $\operatorname{LCS}(\hat{y},y)$. Điểm F1
+tương ứng được tính bằng
+\[
+    \operatorname{ROUGE\text{-}L}(\hat{y},y)
+    = \frac{2\,\operatorname{LCS}(\hat{y},y)}{|\hat{y}|+|y|}.
+\]
+
+Điểm báo cáo của mỗi chỉ số là trung bình cộng của 200 điểm tính trên
+từng cặp dự đoán và đáp án tham chiếu.
+
+Đặc điểm độ dài của tập RES cần được xem xét khi diễn giải kết quả. Như đã trình bày ở mục 2.1, 
+đáp án tham chiếu có độ dài trung vị 308 từ, trong khi chỉ dẫn yêu cầu mô hình trả lời súc tích. 
+Một câu trả lời nêu đúng ý chính vẫn có thể nhận điểm Token Overlap thấp nếu đáp án tham chiếu 
+còn trích dẫn nguyên văn điều khoản hoặc liệt kê thêm chi tiết. Ngược lại, một câu trả lời có 
+thể trùng nhiều từ với đáp án dù dẫn sai số hiệu văn bản. Vì vậy, phần 5 kết hợp bảng điểm trung
+bình với việc đối chiếu căn cứ và nội dung pháp lý trong từng trường hợp cụ thể.
+
+\pagebreak

@@ -1,0 +1,88 @@
+\section{Khám phá và tiền xử lý dữ liệu}
+\subsection{Đặc trưng kho văn bản luật và tập \code{RES}}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/04_res_qa_length_analysis.png}
+    \caption{Phân bố độ dài câu hỏi và đáp án tham chiếu trong tập RES và độ dài đáp án theo nhóm độ dài câu hỏi.}
+\end{figure}
+
+Đặc điểm đầu tiên của bộ RES nằm ở sự chênh lệch đáng kể giữa độ dài câu hỏi và độ dài đáp án. 
+Qua phân tích 2745 cặp hỏi-đáp, câu hỏi có độ dài trung vị chỉ 30 từ, trong khi đáp án đạt 
+308 từ. Chênh lệch này vẫn giữ nguyên ở phân vị 95, với giá trị lần lượt là 46 và 740 từ. 
+Đáng chú ý, ngay cả những câu hỏi thuộc nhóm ngắn nhất cũng có thể đi kèm đáp án dài hàng 
+trăm từ. Xu hướng này thể hiện rõ nhất ở nhóm câu hỏi về hồ sơ, điều kiện và thủ tục: dù chỉ 
+chiếm 7,1\% tập RES, nhóm này lại có đáp án trung vị dài nhất. Ngoài ra, theo quy tắc phân loại 
+câu hỏi, 41,8\% số câu hỏi có nhắc đến văn bản hoặc điều khoản cụ thể. Từ đó có 
+thể thấy một truy vấn ngắn của người dùng thường hàm chứa đồng thời hai yêu cầu: xác định 
+đúng căn cứ pháp lý và thu thập đầy đủ các nội dung cần thiết để trả lời 
+(xem \hyperref[fig:res-question-diversity]{Hình~\ref*{fig:res-question-diversity}}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/01_doc_types_and_status.png}
+    \caption{Các loại văn bản phổ biến và tình trạng hiệu lực được ghi nhận trong kho văn bản pháp luật.}
+\end{figure}
+
+Trong bộ dữ liệu được cung cấp kèm theo đề bài, kho văn bản pháp luật gồm 16439 văn bản và 
+được dùng làm nguồn tra cứu cho các câu hỏi trong tập RES. Quyết định là loại văn bản phổ biến 
+nhất, chiếm 55,3\% tổng số. Mỗi văn bản có các thông tin mô tả như loại văn bản, số hiệu và 
+tình trạng hiệu lực. Theo thông tin ghi nhận trong dữ liệu, khoảng một phần ba số văn bản đã 
+hết hiệu lực toàn bộ hoặc một phần. Các cụm từ phổ biến trong kho văn bản và tập câu hỏi cũng 
+có sự khác biệt. Trong mẫu 5000 đoạn trích từ kho văn bản, "lao động" là cụm hai từ xuất hiện 
+nhiều nhất. Trong tập câu hỏi RES, "quy định" đứng đầu, tiếp theo là "ngân hàng"
+(xem \hyperref[fig:top-legal-bigrams]{Hình ~\ref*{fig:top-legal-bigrams}}). Các câu hỏi 
+về ngân hàng vì thế là một nhóm đáng xem xét khi phân tích lỗi truy xuất, đặc biệt khi câu hỏi 
+yêu cầu xác định đúng một thông tư cụ thể.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/03_length_distributions.png}
+    \caption{Phân bố độ dài văn bản sau làm sạch và độ dài đoạn trước khi gắn tiêu đề ngữ cảnh.}
+\end{figure}
+
+Việc tìm căn cứ còn phụ thuộc vào cách biểu diễn các văn bản dài. Theo bảng thống kê mô tả, 
+95\% văn bản có độ dài khoảng 11176 từ trở xuống, nhưng văn bản dài nhất đạt 173080 từ. Sau bước
+phân đoạn, số đoạn trên mỗi văn bản có trung vị là 13, còn trường hợp lớn nhất tạo ra 1088 đoạn. 
+Tổng cộng, 378851 đoạn được đưa vào bước lập chỉ mục, với độ dài nội dung trung vị là 825 ký tự. 
+Khi một văn bản có thể tạo ra hàng trăm đoạn được truy xuất độc lập, việc đính kèm thông tin nhận 
+diện văn bản vào từng đoạn trở thành một phần quan trọng của bước tiền xử lý.
+
+\subsection{Phân đoạn theo cấu trúc pháp lý (Structure-Aware Legal Chunking) và tiêu đề ngữ cảnh (Contextual Header)}
+
+Trong các hệ thống hỏi-đáp chuyên ngành, chất lượng truy xuất phụ thuộc trực tiếp vào cách tài 
+liệu được chia nhỏ trước khi chuyển sang không gian vector, bởi việc cắt đoạn thiếu kiểm soát 
+sẽ làm đứt gãy các ranh giới ngữ nghĩa vốn có của văn bản \cite{Ilin_2023}. Khảo sát cấu trúc các 
+tệp dữ liệu gốc cho thấy mỗi văn bản pháp luật tiếng Việt gồm hai phần tách biệt: phần nội dung 
+quy phạm chính ở phía trên và ba khối thông tin phụ trợ ở cuối trang, lần lượt là 
+\code{THÔNG TIN THÊM}, \code{MỤC LỤC} và \code{VĂN BẢN LIÊN QUAN}. Ở hệ thống Baseline, việc loại bỏ toàn bộ 
+ký tự xuống dòng rồi cắt cứng sau mỗi 2000 ký tự đã vô tình gộp các dòng mục lục rời rạc vào 
+cùng một đoạn với điều luật chính, làm phát sinh nhiều vector nhiễu trong quá trình tìm kiếm. 
+Nhằm xử lý tận gốc hiện tượng này, quy trình tiền xử lý đề xuất trước hết loại bỏ các khối phụ 
+trợ ở cuối tệp. Đồng thời, hệ thống áp dụng biểu thức chính quy (Regular Expressions) để trích 
+xuất chính xác các trường siêu dữ liệu quan trọng, gồm số hiệu văn bản, loại văn bản, cơ quan 
+ban hành, lĩnh vực điều chỉnh và tình trạng hiệu lực.
+
+Sau khi làm sạch, phần nội dung quy phạm được đưa qua bộ phân đoạn nhận thức cấu trúc pháp lý 
+(Structure-Aware Legal Chunking) thay vì chia đều theo số lượng ký tự cố định. Trong miền pháp 
+lý, việc cắt ngang giữa một điều luật hoặc tách rời khoản quy định khỏi điều khoản gốc sẽ làm 
+suy giảm đáng kể độ chính xác của bước truy xuất \cite{pipitone2024legalbenchragbenchmarkretrievalaugmentedgeneration}.
+Do đó, bộ chia đệ quy ưu tiên phân tách văn bản theo đúng thứ bậc hành chính 
+tự nhiên của văn bản quy phạm pháp luật Việt Nam theo thứ tự: Phần $\rightarrow$ Chương $\rightarrow$
+Mục $\rightarrow$ Điều $\rightarrow$ Khoản $\rightarrow$ Điểm. Đối với những điều luật có dung lượng 
+vượt quá ngưỡng tối đa 1000 ký tự, hệ thống tiếp tục chia nhỏ theo ranh giới câu hoàn chỉnh với độ chồng 
+lấp (chunk overlap) là 150 ký tự nhằm duy trì tính liên tục của mạch lập luận giữa hai đoạn liền kề.
+
+Bên cạnh việc bảo toàn cấu trúc điều khoản, một hạn chế cố hữu khác của phương pháp chia đoạn 
+truyền thống là các phân đoạn nằm ở phần thân văn bản thường bị tách rời khỏi phần tiêu đề và 
+thông tin định danh ở đầu trang, khiến mô hình truy xuất khó phân biệt được các quy định có nội 
+dung tương tự nhưng thuộc các văn bản hoặc giai đoạn hiệu lực khác nhau. Để giải quyết vấn đề 
+thiếu hụt ngữ cảnh cục bộ này, hệ thống bổ sung thông tin định danh vào đầu mỗi đoạn (metadata 
+enrichment) bằng cách gắn một tiêu đề định danh chuẩn hóa (Contextual Header) vào đầu mỗi phân 
+đoạn trước khi mã hóa vector \cite{gao2024retrievalaugmentedgenerationlargelanguage}. Cụ thể, 
+mỗi đoạn văn bản đều được tiền tố hóa theo khuôn mẫu \code{[Loại văn bản | Số hiệu | Lĩnh vực | 
+Tình trạng hiệu lực]} kết hợp với nội dung quy phạm gốc, giúp toàn bộ 378851 phân đoạn sau
+tiền xử lý vừa giữ được sự cô đọng ngữ nghĩa vừa mang đầy đủ thông tin nhận diện pháp lý để phục 
+vụ giai đoạn tìm kiếm lai.
+
+\pagebreak

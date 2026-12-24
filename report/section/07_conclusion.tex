@@ -1,0 +1,20 @@
+\section{Kết luận và hướng phát triển}
+
+Trên 200 câu hỏi RES, hệ thống Full RAG cải thiện cả năm chỉ số trung bình so với Baseline. 
+ROUGE-L tăng ở 168 câu hỏi, tương ứng 84\% tập đánh giá. Khi giữ nguyên bộ sinh và cùng danh 
+sách ứng viên truy xuất, việc chấm lại các đoạn rồi thay đổi thứ tự ngữ cảnh đưa độ tương đồng 
+cosine từ 0,6635 ở Hybrid lên 0,6802 ở Full RAG. Mức tăng này phản ánh tác động kết hợp của hai 
+bước. Để xác định đóng góp riêng của từng bước, có thể bổ sung hai cấu hình đối chứng chỉ bật 
+xếp hạng lại hoặc chỉ thay đổi thứ tự các đoạn.
+
+Hạn chế quan trọng nhất xuất hiện ở những câu hỏi đòi hỏi đúng văn bản và đúng thời điểm áp 
+dụng. Trong trường hợp cấp thẻ giám định viên tư pháp, câu trả lời chuyển từ lĩnh vực ngân hàng 
+sang pháp y dù ROUGE-L tăng. Bản minh họa về tiền lương làm việc ban đêm cũng cho thấy cả ba 
+nguồn được chọn đều mang nhãn hết hiệu lực trong kho dữ liệu. Một hướng phát triển là gán nhãn 
+đoạn căn cứ cho một tập con của RES và lưu các đoạn trước, sau bước xếp hạng lại. Bằng cách 
+kiểm tra căn cứ đúng có xuất hiện trong 25 ứng viên ban đầu và trong ba đoạn đưa vào mô hình 
+hay không, có thể khoanh vùng nguyên nhân sai lệch ở bước truy xuất, chọn đoạn hoặc sinh câu 
+trả lời. Với câu hỏi có yếu tố thời gian, việc đối chiếu ngày hiệu lực của văn bản với thời 
+điểm người dùng hỏi cũng cần trở thành một tiêu chí khi lựa chọn nguồn.
+
+\pagebreak
