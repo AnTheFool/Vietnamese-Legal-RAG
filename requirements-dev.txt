@@ -1,0 +1,10 @@
+-r requirements.txt
+
+# Notebook environment
+jupyterlab>=4.2.0
+ipykernel>=6.29.5
+ipywidgets>=8.1.5
+
+# Development tools
+pytest>=8.3.0
+ruff>=0.9.0
