@@ -9,6 +9,8 @@ import pandas as pd
 import torch
 from langchain_huggingface import HuggingFaceEmbeddings
 
+from .query_parser import retrieval_query
+
 
 class HybridLegalRetriever:
     def __init__(
@@ -59,9 +61,10 @@ class HybridLegalRetriever:
     ) -> List[Dict]:
         """Truy xuất ứng viên từ cả FAISS và BM25S, sau đó hợp nhất bằng RRF."""
         rrf_scores: Dict[int, float] = {}
+        search_query = retrieval_query(query)
 
         # 1. Dense Retrieval (FAISS)
-        q_vec = np.array([self.embeddings.embed_query(query)], dtype=np.float32)
+        q_vec = np.array([self.embeddings.embed_query(search_query)], dtype=np.float32)
         _, dense_indices = self.index.search(q_vec, top_k_dense)
         for rank, row_idx in enumerate(dense_indices[0], start=1):
             idx = int(row_idx)
@@ -69,7 +72,7 @@ class HybridLegalRetriever:
                 rrf_scores[idx] = rrf_scores.get(idx, 0.0) + 1.0 / (self.rrf_k + rank)
 
         # 2. Sparse Lexical Retrieval (BM25S)
-        query_tokens = bm25s.tokenize([query], stopwords=None, show_progress=False)
+        query_tokens = bm25s.tokenize([search_query], stopwords=None, show_progress=False)
         bm25_indices, _ = self.bm25_retriever.retrieve(
             query_tokens, k=top_k_bm25, show_progress=False
         )
