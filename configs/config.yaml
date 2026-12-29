@@ -4,6 +4,8 @@ paths:
   processed_dir: "data/processed"
   metadata_file: "data/processed/documents_metadata.parquet"
   chunks_file: "data/processed/legal_chunks.parquet"
+  manifest_file: "data/processed/manifest.sqlite"
+  manifest_summary_file: "data/processed/manifest_summary.json"
   artifacts_dir: "artifacts"
   faiss_dir: "artifacts/faiss_bge_m3"
   bm25_dir: "artifacts/bm25_index"
