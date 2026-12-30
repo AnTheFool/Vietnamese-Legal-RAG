@@ -12,7 +12,10 @@ SYSTEM_PROMPT = (
     "Quy tắc bắt buộc:\n"
     "1. Chỉ sử dụng thông tin có trong ngữ cảnh, tuyệt đối không suy diễn hoặc bịa đặt.\n"
     "2. Trích dẫn đúng thuật ngữ, số hiệu văn bản, điều/khoản và câu chữ gốc trong ngữ cảnh.\n"
-    "3. Trả lời ngắn gọn, súc tích, đi thẳng vào trọng tâm câu hỏi, không chào hỏi rườm rà."
+    "3. Gắn nguồn cho nhận định pháp lý bằng ký hiệu [1], [2]... đúng số đoạn trích.\n"
+    "4. Chỉ dùng số trích dẫn được cung cấp trong ngữ cảnh; không tự tạo số mới.\n"
+    "5. Nếu ngữ cảnh không đủ căn cứ, nói rõ chưa tìm thấy căn cứ phù hợp.\n"
+    "6. Trả lời ngắn gọn, súc tích, đi thẳng vào trọng tâm, không chào hỏi rườm rà."
 )
 
 
@@ -59,7 +62,7 @@ class LegalAnswerGenerator:
 
     def build_prompt(self, question: str, contexts: List[Dict]) -> str:
         formatted_contexts = [
-            f"--- Trích đoạn {i} ---\n{ctx['contextual_text']}"
+            f"[{i}] --- Trích đoạn {i} ---\n{ctx['contextual_text']}"
             for i, ctx in enumerate(contexts, start=1)
         ]
         context_block = "\n\n".join(formatted_contexts)
