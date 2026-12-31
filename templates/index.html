@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6f3" />
+    <title>Luật Việt — Trợ lý tra cứu</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172c35;
+        --muted: #71818a;
+        --line: #e5eae7;
+        --paper: #ffffff;
+        --canvas: #f4f6f3;
+        --teal: #126e68;
+        --teal-dark: #0d5551;
+        --teal-soft: #e8f4f1;
+        --gold: #d7a64a;
+        --danger: #a53b35;
+        --danger-bg: #fff0ed;
+        --shadow: 0 18px 55px rgba(35, 57, 58, 0.07);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background:
+          radial-gradient(ellipse at 11% 0%, rgba(218, 235, 226, 0.72), transparent 34rem),
+          var(--canvas);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button, textarea, select { font: inherit; }
+      button { cursor: pointer; }
+
+      .topbar {
+        height: 78px;
+        border-bottom: 1px solid rgba(220, 228, 224, 0.9);
+        background: rgba(255, 255, 255, 0.76);
+        backdrop-filter: blur(14px);
+      }
+
+      .topbar-inner, .page { width: min(1240px, calc(100% - 48px)); margin: 0 auto; }
+      .topbar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+      .brand { display: flex; gap: 12px; align-items: center; text-decoration: none; color: inherit; }
+      .brand-mark {
+        width: 39px; height: 39px; display: grid; place-items: center;
+        border-radius: 12px; background: var(--teal); color: white;
+        box-shadow: 0 6px 14px rgba(18, 110, 104, 0.18);
+      }
+      .brand-mark svg { width: 21px; height: 21px; }
+      .brand-name { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-weight: 700; letter-spacing: -0.4px; }
+      .brand-caption { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 1.15px; text-transform: uppercase; }
+
+      .service-status { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 12px; }
+      .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #c39b46; box-shadow: 0 0 0 3px #f5eddc; }
+      .service-status.ready { color: #2c7165; }
+      .service-status.ready .status-dot { background: #2e9b74; box-shadow: 0 0 0 3px #dff3e9; }
+      .service-status.offline { color: #9b544d; }
+      .service-status.offline .status-dot { background: #c75b51; box-shadow: 0 0 0 3px #fae2df; }
+
+      .page { padding: 48px 0 64px; }
+      .intro { margin: 0 0 29px; }
+      .eyebrow { display: flex; gap: 9px; align-items: center; color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+      .eyebrow::before { width: 20px; height: 1px; background: var(--gold); content: ""; }
+      h1 { margin: 12px 0 9px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(31px, 4vw, 45px); font-weight: 500; letter-spacing: -1.3px; line-height: 1.12; }
+      .intro-copy { max-width: 650px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+      .workspace { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(315px, 0.85fr); gap: 20px; align-items: start; }
+      .left-column { display: grid; gap: 18px; }
+      .panel { border: 1px solid var(--line); border-radius: 17px; background: var(--paper); box-shadow: var(--shadow); }
+      .ask-panel { padding: 24px; }
+      .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .panel-title { margin: 0; font-size: 14px; font-weight: 750; letter-spacing: -0.1px; }
+      .micro-label { color: #8a9699; font-size: 10px; font-weight: 750; letter-spacing: 1px; text-transform: uppercase; }
+
+      .examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 17px 0 16px; }
+      .example-button {
+        border: 1px solid #e4eae7; border-radius: 999px; padding: 8px 11px;
+        background: #fbfcfb; color: #53666c; font-size: 11px; font-weight: 650;
+        transition: border-color 150ms ease, background 150ms ease, color 150ms ease, transform 150ms ease;
+      }
+      .example-button:hover { transform: translateY(-1px); border-color: #a9d1c8; background: #f1f8f5; color: var(--teal-dark); }
+      .example-button:focus-visible, button:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid rgba(27, 137, 125, 0.22); outline-offset: 2px; }
+
+      .query-box { position: relative; display: block; }
+      textarea {
+        display: block; width: 100%; min-height: 127px; resize: vertical;
+        border: 1px solid #dfe7e3; border-radius: 12px; padding: 15px 16px 28px;
+        background: #fcfdfc; color: var(--ink); font-size: 14px; line-height: 1.6;
+        transition: border-color 160ms ease, box-shadow 160ms ease;
+      }
+      textarea::placeholder { color: #9aa7a7; }
+      textarea:focus { border-color: #83bdb1; outline: 0; box-shadow: 0 0 0 4px rgba(40, 139, 127, 0.09); }
+      .char-count { position: absolute; right: 13px; bottom: 10px; color: #a0aaaa; font-size: 10px; }
+      .form-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 15px; }
+      .controls { display: flex; align-items: center; gap: 9px; color: #7d8a8d; font-size: 11px; }
+      .controls select { border: 1px solid var(--line); border-radius: 8px; padding: 7px 28px 7px 10px; background: white; color: var(--ink); font-size: 12px; }
+      .submit-button {
+        display: inline-flex; min-width: 137px; justify-content: center; align-items: center; gap: 9px;
+        border: 0; border-radius: 9px; padding: 11px 15px; background: var(--teal); color: white;
+        box-shadow: 0 6px 14px rgba(18, 110, 104, 0.17); font-size: 12px; font-weight: 750;
+        transition: background 150ms ease, transform 150ms ease;
+      }
+      .submit-button:hover:not(:disabled) { transform: translateY(-1px); background: var(--teal-dark); }
+      .submit-button:disabled { cursor: wait; opacity: 0.72; }
+      .submit-button svg { width: 15px; height: 15px; }
+      .spinner { display: none; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.5); border-top-color: white; border-radius: 50%; animation: spin .7s linear infinite; }
+      .submit-button.loading .spinner { display: block; }
+      .submit-button.loading .send-icon { display: none; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      .helper { display: flex; gap: 7px; align-items: flex-start; margin: 14px 0 0; color: #8c999b; font-size: 10px; line-height: 1.5; }
+      .helper svg { flex: 0 0 auto; width: 13px; height: 13px; margin-top: 1px; }
+
+      .answer-panel { min-height: 236px; padding: 22px 24px 19px; }
+      .answer-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .answer-title-wrap { display: flex; gap: 9px; align-items: center; }
+      .answer-icon { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 8px; background: var(--teal-soft); color: var(--teal); }
+      .answer-icon svg { width: 15px; height: 15px; }
+      .answer-content { min-height: 145px; margin-top: 17px; color: #32464d; font-size: 13px; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .answer-content.empty { display: grid; place-items: center; color: #99a5a5; font-size: 12px; text-align: center; }
+      .empty-state { max-width: 260px; }
+      .empty-glyph { display: grid; width: 39px; height: 39px; place-items: center; margin: 0 auto 10px; border: 1px solid #e5ece8; border-radius: 12px; background: #f8faf8; color: #78958e; }
+      .empty-glyph svg { width: 18px; height: 18px; }
+      .citation-mark { border-radius: 4px; padding: 1px 4px; background: #e5f2ef; color: var(--teal-dark); font-weight: 750; }
+      .answer-meta { display: flex; flex-wrap: wrap; gap: 7px 16px; border-top: 1px solid #edf0ee; padding-top: 13px; color: #819092; font-size: 10px; }
+      .answer-meta strong { color: #4b6468; font-weight: 700; }
+      .answer-meta:empty { display: none; }
+
+      .sources-panel { position: sticky; top: 20px; overflow: hidden; }
+      .sources-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #edf0ee; padding: 20px 20px 17px; }
+      .sources-title { display: flex; gap: 10px; align-items: center; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 18px; font-weight: 600; }
+      .source-title-icon { color: var(--teal); }
+      .source-title-icon svg { width: 18px; height: 18px; }
+      .source-count { border-radius: 999px; padding: 4px 8px; background: #f1f4f1; color: #7c8b8c; font-size: 10px; font-weight: 700; }
+      .missing-warning { display: none; margin: 13px 15px 0; border: 1px solid #f0c4be; border-radius: 9px; padding: 10px 11px; background: var(--danger-bg); color: var(--danger); font-size: 11px; line-height: 1.5; }
+      .missing-warning.visible { display: block; }
+      .sources-list { display: grid; gap: 10px; padding: 14px; }
+      .source-card { border: 1px solid #e8eeeb; border-radius: 12px; padding: 13px; background: #fff; }
+      .source-top { display: flex; gap: 10px; align-items: flex-start; }
+      .source-number { display: grid; flex: 0 0 auto; width: 25px; height: 25px; place-items: center; border-radius: 8px; background: var(--teal-soft); color: var(--teal); font-size: 11px; font-weight: 800; }
+      .source-name { min-width: 0; margin: 1px 0 0; color: #243b42; font-size: 12px; font-weight: 750; line-height: 1.45; overflow-wrap: anywhere; }
+      .source-location { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0 8px 35px; }
+      .location-chip { border-radius: 5px; padding: 4px 6px; background: #f3f6f4; color: #65787a; font-size: 9px; font-weight: 700; }
+      .source-excerpt { display: -webkit-box; overflow: hidden; margin: 0 0 0 35px; color: #788789; font-size: 10px; line-height: 1.65; -webkit-box-orient: vertical; -webkit-line-clamp: 5; }
+      .sources-empty { display: grid; min-height: 270px; align-content: center; justify-items: center; padding: 24px; color: #95a1a0; text-align: center; }
+      .sources-empty svg { width: 28px; height: 28px; margin-bottom: 11px; color: #9bb4ad; }
+      .sources-empty strong { color: #697c7c; font-size: 12px; font-weight: 700; }
+      .sources-empty span { max-width: 205px; margin-top: 6px; font-size: 10px; line-height: 1.6; }
+      .sources-foot { border-top: 1px solid #edf0ee; padding: 12px 18px; color: #9aa5a4; font-size: 9px; line-height: 1.5; }
+
+      .error-banner { display: none; margin-top: 14px; border: 1px solid #f0c4be; border-radius: 9px; padding: 10px 12px; background: var(--danger-bg); color: var(--danger); font-size: 12px; line-height: 1.5; }
+      .error-banner.visible { display: block; }
+      .footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 23px; color: #9aa5a4; font-size: 10px; }
+      .footer-mark { color: #849492; }
+
+      @media (max-width: 820px) {
+        .page { padding-top: 35px; }
+        .workspace { grid-template-columns: 1fr; }
+        .sources-panel { position: static; }
+        .sources-empty { min-height: 180px; }
+      }
+      @media (max-width: 520px) {
+        .topbar { height: 68px; }
+        .topbar-inner, .page { width: min(1240px, calc(100% - 28px)); }
+        .service-status { min-width: 0; max-width: 132px; justify-content: flex-end; text-align: right; font-size: 10px; }
+        .service-status span:not(.status-dot) { overflow-wrap: anywhere; }
+        .brand-caption { font-size: 8px; }
+        .page { padding-top: 28px; }
+        .ask-panel { padding: 17px; }
+        .answer-panel { padding: 18px 17px; }
+        .form-bottom { align-items: stretch; }
+        .submit-button { min-width: 112px; }
+        .footer { flex-direction: column; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/" aria-label="Luật Việt, trang chủ">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.8h7l4 4V20a.8.8 0 0 1-.8.8H7.8A.8.8 0 0 1 7 20z"/><path d="M14 4v4h4M9.5 12h5M9.5 15.5h5"/></svg>
+          </span>
+          <span><span class="brand-name">Luật Việt</span><span class="brand-caption">Trợ lý tra cứu pháp luật</span></span>
+        </a>
+        <div id="serviceStatus" class="service-status" role="status" aria-live="polite"><span class="status-dot"></span><span id="serviceStatusText">Đang kết nối API</span></div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="intro">
+        <div class="eyebrow">Tra cứu có dẫn nguồn</div>
+        <h1>Tìm căn cứ pháp luật,<br />hỏi bằng ngôn ngữ tự nhiên.</h1>
+        <p class="intro-copy">Đặt câu hỏi về văn bản pháp luật Việt Nam. Câu trả lời đi kèm trích đoạn và thông tin tham chiếu để bạn tiện đối chiếu.</p>
+      </section>
+
+      <div class="workspace">
+        <section class="left-column" aria-label="Khu vực hỏi đáp">
+          <section class="panel ask-panel">
+            <div class="panel-heading">
+              <h2 class="panel-title">Bạn muốn tra cứu điều gì?</h2>
+              <span class="micro-label">Legal RAG</span>
+            </div>
+            <div class="examples" aria-label="Câu hỏi mẫu">
+              <button class="example-button" type="button" data-query="Theo Luật 45/2019/QH14, Điều 2 khoản 1, người lao động nào thuộc đối tượng áp dụng?">Điều 2 · Bộ luật Lao động</button>
+              <button class="example-button" type="button" data-query="Người lao động nước ngoài làm việc tại Việt Nam có thuộc đối tượng áp dụng của Bộ luật Lao động không?">Lao động nước ngoài</button>
+              <button class="example-button" type="button" data-query="Quy định pháp luật Việt Nam về thuế cho cư dân trên Sao Hỏa là gì?">Ngoài phạm vi dữ liệu</button>
+            </div>
+            <form id="queryForm">
+              <label class="query-box" for="queryInput">
+                <textarea id="queryInput" name="query" maxlength="10000" placeholder="Nhập câu hỏi hoặc chọn một câu hỏi mẫu phía trên…" required></textarea>
+                <span class="char-count"><span id="charCount">0</span> ký tự</span>
+              </label>
+              <div class="form-bottom">
+                <label class="controls" for="topK">Số nguồn
+                  <select id="topK" name="top_k">
+                    <option value="3">3 nguồn</option>
+                    <option value="5" selected>5 nguồn</option>
+                    <option value="8">8 nguồn</option>
+                    <option value="10">10 nguồn</option>
+                  </select>
+                </label>
+                <button id="submitButton" class="submit-button" type="submit">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <svg class="send-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.2 9.8 16.5 3.5l-4.2 13-2.5-5.1-6.6-1.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m9.8 11.4 3.6-3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <span id="submitLabel">Gửi câu hỏi</span>
+                </button>
+              </div>
+              <div id="errorBanner" class="error-banner" role="alert"></div>
+              <p class="helper"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.1" stroke="currentColor" stroke-width="1.2"/><path d="M8 7v3.6M8 4.8h.01" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Thông tin trả lời được tổng hợp từ kho dữ liệu hiện có. Hãy mở nguồn trích dẫn để kiểm tra văn bản gốc.</span></p>
+            </form>
+          </section>
+
+          <section class="panel answer-panel" aria-labelledby="answerTitle">
+            <div class="answer-heading">
+              <div class="answer-title-wrap"><span class="answer-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 3.5h8l4 4V16a.7.7 0 0 1-.7.7H4.7A.7.7 0 0 1 4 16z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M12 3.8v4h3.7M6.5 11h6M6.5 13.7h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><h2 id="answerTitle" class="panel-title">Câu trả lời</h2></div>
+              <span id="answerState" class="micro-label">Đang chờ câu hỏi</span>
+            </div>
+            <div id="answerContent" class="answer-content empty" aria-live="polite">
+              <div class="empty-state"><span class="empty-glyph"><svg viewBox="0 0 20 20" fill="none"><path d="M4 4.2h12v9.4H9l-3.8 2.2v-2.2H4z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M7 7.4h6M7 10h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>Chọn câu hỏi mẫu hoặc nhập câu hỏi của bạn để bắt đầu.</div>
+            </div>
+            <div id="answerMeta" class="answer-meta"></div>
+          </section>
+        </section>
+
+        <aside class="panel sources-panel" aria-labelledby="sourcesTitle">
+          <div class="sources-head">
+            <h2 id="sourcesTitle" class="sources-title"><span class="source-title-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M4 3.5h8l4 4V16a.7.7 0 0 1-.7.7H4.7A.7.7 0 0 1 4 16z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M12 3.8v4h3.7M6.5 11h6M6.5 13.7h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>Nguồn tham khảo</h2>
+            <span id="sourceCount" class="source-count">0 nguồn</span>
+          </div>
+          <div id="missingWarning" class="missing-warning" role="status"></div>
+          <div id="sourcesList" class="sources-list">
+            <div class="sources-empty"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4.2h8l4 4V20H6z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M14 4.5v4h3.7M9 12h6M9 15h6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg><strong>Nguồn sẽ hiển thị tại đây</strong><span>Mỗi ký hiệu [N] trong câu trả lời tương ứng với một thẻ trích dẫn.</span></div>
+          </div>
+          <div class="sources-foot">Đối chiếu số hiệu, điều khoản và trích đoạn với văn bản gốc trước khi sử dụng.</div>
+        </aside>
+      </div>
+      <footer class="footer"><span>Hệ thống hỗ trợ tra cứu · Không thay thế việc đọc văn bản gốc</span><span class="footer-mark">BM25S&nbsp; + &nbsp;FAISS&nbsp; + &nbsp;Reranker</span></footer>
+    </main>
+
+    <script>
+      const form = document.getElementById("queryForm");
+      const queryInput = document.getElementById("queryInput");
+      const topKInput = document.getElementById("topK");
+      const submitButton = document.getElementById("submitButton");
+      const submitLabel = document.getElementById("submitLabel");
+      const answerContent = document.getElementById("answerContent");
+      const answerState = document.getElementById("answerState");
+      const answerMeta = document.getElementById("answerMeta");
+      const sourcesList = document.getElementById("sourcesList");
+      const sourceCount = document.getElementById("sourceCount");
+      const missingWarning = document.getElementById("missingWarning");
+      const errorBanner = document.getElementById("errorBanner");
+      const serviceStatus = document.getElementById("serviceStatus");
+      const serviceStatusText = document.getElementById("serviceStatusText");
+      const MOCK_MODE = new URLSearchParams(window.location.search).get("mock") === "1";
+
+      function showMockPreview(question = queryInput.value) {
+        const referenceQuestion = "Theo Luật 45/2019/QH14, Điều 2 khoản 1, người lao động nào thuộc đối tượng áp dụng?";
+        const isReferenceExample = question === referenceQuestion;
+        const citationMap = isReferenceExample ? {
+          "1": {
+            doc_ref: "Luật 45/2019/QH14",
+            article: "2",
+            clause: "1",
+            excerpt: "Người lao động, người học nghề, người tập nghề và người làm việc không có quan hệ lao động.",
+          },
+        } : {};
+        queryInput.value = question;
+        document.getElementById("charCount").textContent = question.length;
+        appendAnswer(
+          isReferenceExample
+            ? "Theo Điều 2 Khoản 1 Bộ luật Lao động, đối tượng áp dụng gồm người lao động, người học nghề, người tập nghề và người làm việc không có quan hệ lao động. [1]"
+            : "Đây là bản xem trước tĩnh. Khi API hoạt động, câu trả lời và các nguồn tương ứng với câu hỏi này sẽ được tải từ hệ thống.",
+          citationMap,
+        );
+        renderSources(citationMap);
+        renderWarnings([]);
+        answerMeta.replaceChildren();
+        const parsedExample = isReferenceExample
+          ? formatQueryInfo({doc_ref: "Luật 45/2019/QH14", article: "2", clause: "1"})
+          : "Chưa có dữ liệu parser trong mockup";
+        const labels = ["Chế độ: Mockup — chưa gọi API", `Đã nhận diện: ${parsedExample}`];
+        for (const label of labels) {
+          const item = document.createElement("span");
+          item.textContent = label;
+          answerMeta.append(item);
+        }
+        answerState.textContent = "Bản xem trước";
+      }
+
+      queryInput.addEventListener("input", () => {
+        document.getElementById("charCount").textContent = queryInput.value.length;
+      });
+
+      function setLoading(isLoading) {
+        submitButton.disabled = isLoading;
+        submitButton.classList.toggle("loading", isLoading);
+        submitLabel.textContent = isLoading ? "Đang tra cứu…" : "Gửi câu hỏi";
+        answerState.textContent = isLoading ? "Đang tìm nguồn" : answerState.textContent;
+      }
+
+      function showError(message) {
+        errorBanner.textContent = message;
+        errorBanner.classList.add("visible");
+      }
+
+      function appendAnswer(answer, citationMap) {
+        answerContent.replaceChildren();
+        answerContent.classList.remove("empty");
+        const pattern = /(\[\d+\])/g;
+        for (const part of answer.split(pattern)) {
+          const match = part.match(/^\[(\d+)\]$/);
+          if (match && citationMap[match[1]]) {
+            const marker = document.createElement("span");
+            marker.className = "citation-mark";
+            marker.textContent = part;
+            answerContent.append(marker);
+          } else {
+            answerContent.append(document.createTextNode(part));
+          }
+        }
+      }
+
+      function formatQueryInfo(info = {}) {
+        const parts = [];
+        if (info.doc_ref) parts.push(info.doc_ref);
+        if (info.article) parts.push(`Điều ${info.article}`);
+        if (info.clause) parts.push(`Khoản ${info.clause}`);
+        if (info.point) parts.push(`Điểm ${info.point}`);
+        return parts.length ? parts.join(" · ") : "Không tách được số hiệu cụ thể";
+      }
+
+      function renderSources(citations = {}) {
+        const entries = Object.entries(citations);
+        sourceCount.textContent = `${entries.length} nguồn`;
+        sourcesList.replaceChildren();
+        if (!entries.length) {
+          const empty = document.createElement("div");
+          empty.className = "sources-empty";
+          empty.textContent = "Không tìm thấy nguồn tham khảo phù hợp trong kho dữ liệu.";
+          sourcesList.append(empty);
+          return;
+        }
+
+        for (const [number, citation] of entries) {
+          const card = document.createElement("article");
+          card.className = "source-card";
+          card.dataset.citation = number;
+
+          const top = document.createElement("div");
+          top.className = "source-top";
+          const badge = document.createElement("span");
+          badge.className = "source-number";
+          badge.textContent = `[${number}]`;
+          const title = document.createElement("h3");
+          title.className = "source-name";
+          title.textContent = citation.doc_ref || "Chưa có số hiệu văn bản";
+          top.append(badge, title);
+          card.append(top);
+
+          const locations = [];
+          if (citation.article) locations.push(`Điều ${citation.article}`);
+          if (citation.clause) locations.push(`Khoản ${citation.clause}`);
+          if (locations.length) {
+            const location = document.createElement("div");
+            location.className = "source-location";
+            for (const label of locations) {
+              const chip = document.createElement("span");
+              chip.className = "location-chip";
+              chip.textContent = label;
+              location.append(chip);
+            }
+            card.append(location);
+          }
+
+          const excerpt = document.createElement("p");
+          excerpt.className = "source-excerpt";
+          excerpt.textContent = citation.excerpt || "Không có trích đoạn.";
+          card.append(excerpt);
+          sourcesList.append(card);
+        }
+      }
+
+      function renderWarnings(warnings = []) {
+        const missing = warnings.filter((warning) => warning.startsWith("missing_citations:"));
+        if (missing.length) {
+          missingWarning.textContent = `Cảnh báo: ${missing.join("; ")}. Câu trả lời có ký hiệu nguồn chưa có trong danh sách trích dẫn.`;
+          missingWarning.classList.add("visible");
+        } else {
+          missingWarning.textContent = "";
+          missingWarning.classList.remove("visible");
+        }
+      }
+
+      async function submitQuery() {
+        const question = queryInput.value.trim();
+        if (!question) {
+          queryInput.focus();
+          showError("Hãy nhập câu hỏi trước khi gửi.");
+          return;
+        }
+
+        if (MOCK_MODE) {
+          showMockPreview(question);
+          return;
+        }
+
+        errorBanner.classList.remove("visible");
+        missingWarning.classList.remove("visible");
+        setLoading(true);
+        answerState.textContent = "Đang truy xuất và tạo câu trả lời";
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), 190_000);
+
+        try {
+          const response = await fetch(`${window.location.origin}/query`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              query: question,
+              top_k: Number(topKInput.value),
+              mode: "hybrid",
+              stream: false,
+            }),
+            signal: controller.signal,
+          });
+          const payload = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            if (response.status === 504) throw new Error("Tra cứu quá thời gian. Hãy thử lại với câu hỏi ngắn hơn.");
+            if (response.status === 503) throw new Error("Dịch vụ chưa sẵn sàng. Kiểm tra server và trạng thái model rồi thử lại.");
+            if ([404, 405, 501].includes(response.status)) throw new Error("Không tìm thấy API /query tại địa chỉ này. Hãy mở giao diện từ FastAPI ở cổng 8000.");
+            if (response.status >= 500) throw new Error("Máy chủ gặp lỗi khi xử lý câu hỏi. Kiểm tra log API hoặc trạng thái model/VRAM.");
+            throw new Error(payload.detail || `Yêu cầu không hợp lệ (HTTP ${response.status}).`);
+          }
+
+          appendAnswer(payload.answer || "Không có nội dung trả lời.", payload.citations || {});
+          renderSources(payload.citations || {});
+          renderWarnings(payload.warnings || []);
+          const parsed = formatQueryInfo(payload.query_info || {});
+          answerMeta.replaceChildren();
+          for (const [label, value] of [["Thời gian", `${Number(payload.latency_ms || 0).toFixed(0)} ms`], ["Đã nhận diện", parsed]]) {
+            const item = document.createElement("span");
+            const strong = document.createElement("strong");
+            strong.textContent = `${label}: `;
+            item.append(strong, document.createTextNode(value));
+            answerMeta.append(item);
+          }
+          answerState.textContent = "Hoàn tất";
+        } catch (error) {
+          answerState.textContent = "Chưa có kết quả";
+          if (error.name === "AbortError") {
+            showError("Yêu cầu vượt quá thời gian chờ của giao diện. Hãy kiểm tra API rồi thử lại.");
+          } else if (error instanceof TypeError) {
+            showError("Không kết nối được API. Hãy bật server tại localhost:8000 rồi thử lại.");
+          } else {
+            showError(error.message || "Có lỗi khi tra cứu. Vui lòng thử lại.");
+          }
+        } finally {
+          window.clearTimeout(timer);
+          setLoading(false);
+        }
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        submitQuery();
+      });
+
+      for (const button of document.querySelectorAll("[data-query]")) {
+        button.addEventListener("click", () => {
+          queryInput.value = button.dataset.query;
+          queryInput.dispatchEvent(new Event("input"));
+          submitQuery();
+        });
+      }
+
+      async function checkHealth() {
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), 3500);
+        try {
+          const response = await fetch(`${window.location.origin}/health`, { signal: controller.signal });
+          if (!response.ok) throw new Error("API unavailable");
+          serviceStatus.classList.add("ready");
+          serviceStatus.classList.remove("offline");
+          serviceStatusText.textContent = "API đang sẵn sàng";
+        } catch (_) {
+          serviceStatus.classList.remove("ready");
+          serviceStatus.classList.add("offline");
+          serviceStatusText.textContent = "API chưa sẵn sàng";
+        } finally {
+          window.clearTimeout(timer);
+        }
+      }
+
+      if (MOCK_MODE) {
+        serviceStatus.classList.remove("offline");
+        serviceStatusText.textContent = "Chế độ mockup · API không được gọi";
+        showMockPreview("Theo Luật 45/2019/QH14, Điều 2 khoản 1, người lao động nào thuộc đối tượng áp dụng?");
+      } else {
+        checkHealth();
+      }
+    </script>
+  </body>
+</html>

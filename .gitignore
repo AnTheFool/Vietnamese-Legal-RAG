@@ -23,6 +23,11 @@ __pycache__/
 build/
 dist/
 
+# Local environment values (keep the documented template)
+.env
+.env.*
+!.env.example
+
 # Jupyter checkpoints, caches, and generated notebook copies
 .ipynb_checkpoints/
 .jupyter_cache/
