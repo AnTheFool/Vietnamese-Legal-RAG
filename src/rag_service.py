@@ -79,7 +79,14 @@ class LegalRAGService:
         available = set(citations)
         return sorted(used - available, key=int), sorted(available - used, key=int)
 
-    def answer(self, query: str, top_k: int = 5, mode: str = "hybrid") -> Dict[str, Any]:
+    def answer(
+        self,
+        query: str,
+        top_k: int = 5,
+        mode: str = "hybrid",
+        *,
+        use_query_parser: bool = True,
+    ) -> Dict[str, Any]:
         if top_k < 1:
             raise ValueError("top_k must be at least 1")
 
@@ -88,9 +95,21 @@ class LegalRAGService:
         query_info = parse_query(query)
         trace.parse_ms = (time.perf_counter() - started) * 1000
 
+        retrieval_info = query_info
+        if not use_query_parser:
+            retrieval_info = {
+                "doc_ref": None,
+                "article": None,
+                "clause": None,
+                "point": None,
+                "detail_level": "general",
+                "clean_query": query,
+                "matched": False,
+            }
+
         started = time.perf_counter()
         candidates = self.retriever.retrieve_candidates(
-            query, k=top_k, mode=mode, query_info=query_info
+            query, k=top_k, mode=mode, query_info=retrieval_info
         )
         trace.retrieve_ms = (time.perf_counter() - started) * 1000
 

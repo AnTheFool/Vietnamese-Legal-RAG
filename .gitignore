@@ -4,7 +4,9 @@
 /data/*.zip
 
 # Generated vector and keyword indices
-/artifacts/
+/artifacts/*
+!/artifacts/eval_summary.json
+!/artifacts/eval_summary.md
 *.faiss
 *.index
 

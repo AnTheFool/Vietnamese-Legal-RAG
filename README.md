@@ -231,6 +231,41 @@ python -X utf8 scripts/smoke_test_service.py --offline-stubs
 
 `missing_citations` rỗng xác nhận các citation id được model phát ra đều có trong map. `unused_citations` có thể khác rỗng khi service trả nhiều context hơn số nguồn được câu trả lời viện dẫn.
 
+## Evaluation
+
+Fixture [data/eval_sample_30.json](data/eval_sample_30.json) gồm 30 cặp QA chọn từ `RES.xlsx`: 15 câu có Điều/Khoản/Điểm được parser nhận diện và 15 câu tự nhiên không khớp parser. Mỗi câu giữ `ground_truth` cùng số hiệu văn bản tham chiếu để đo retrieval.
+
+Chạy mặc định cả hai cấu hình và báo Recall/Hit tại K=3, 5, 10:
+
+```bash
+python -X utf8 scripts/eval_rag.py
+```
+
+`hybrid_query_parser` bật parser và ưu tiên tham chiếu chính xác; `hybrid_no_parser` giữ BM25S + FAISS/RRF + reranker nhưng bỏ ưu tiên tham chiếu. Có thể chạy một cấu hình hoặc đổi K:
+
+```bash
+python -X utf8 scripts/eval_rag.py --mode hybrid --k 5
+python -X utf8 scripts/eval_rag.py --mode hybrid_no_parser --k 3 5 10
+python -X utf8 scripts/eval_rag.py --mode both --k 5 --limit 2
+```
+
+Fixture 30 câu được lưu trong repo, nhưng evaluation thật vẫn cần dữ liệu/manifest/index ở máy local và các model trong `configs/config.yaml`; các file lớn này không được commit. Lần chạy đầu có thể cần tải model từ Hugging Face. Trên lượt đo RTX 3050 local này, trung bình khoảng 46,5 giây/câu/cấu hình; chạy đủ hai cấu hình mất xấp xỉ 47 phút cộng thời gian nạp model.
+
+Khi truyền nhiều giá trị `--k`, service truy xuất/sinh một lần ở K lớn nhất; Recall@K và Hit@K được tính trên các prefix xếp hạng tương ứng. Citation grounding và latency đo trên lượt sinh ở K lớn nhất. `--limit` hữu ích để kiểm tra wiring, nhưng vẫn cần nạp model.
+
+Script ghi `artifacts/eval_summary.json`, bảng Markdown tại `artifacts/eval_summary.md` và kết quả từng case tại `artifacts/eval_case_results.json`. Hai summary nhỏ được Git cho phép track; details cùng FAISS/BM25S index vẫn bị ignore. Metric `missing_citation_rate` là tỷ lệ marker `[N]` không có trong citation map. `stale_matching_leakage` là proxy trên nhãn status của citation được truy xuất; manifest thiếu ngày hiệu lực cho 133/16.439 văn bản nên metric này không xác nhận hiệu lực pháp lý tại một ngày cụ thể.
+
+### Kết quả chạy local
+
+Fixture có 30 câu, nhưng **0/30 expected document có trong corpus đang index**. Vì vậy Recall@K/Hit@K được ghi `N/A` thay vì 0%; hiện chưa có mẫu hợp lệ để kết luận retrieval quality. Cần đồng bộ phiên bản nguồn QA với kho văn bản rồi chạy lại mới có thể so sánh Recall/Hit.
+
+| Cấu hình (K sinh câu trả lời = 10) | Câu có `[N]` | Marker `[N]` thiếu nguồn | Stale leakage proxy | Latency p50 / p95 | Peak RAM | Peak VRAM allocated / reserved |
+|---|---:|---:|---:|---:|---:|---:|
+| Hybrid + query parser | 3/30 (10,0%) | 1/4 (25,0%) | 106/287 (36,9%) | 48.114 / 51.379 ms | 6.770 MiB | 4.375 / 4.560 MiB |
+| Hybrid, không ưu tiên parser | 2/30 (6,7%) | 1/3 (33,3%) | 105/287 (36,6%) | 47.647 / 52.286 ms | 6.770 MiB | 4.375 / 4.560 MiB |
+
+Các tỷ lệ citation và latency đo trên đủ 30 câu mỗi cấu hình. Peak RAM/VRAM là số đo ước lượng trên máy local; VRAM lấy từ bộ đếm allocator của PyTorch, không phải phép đo bộ nhớ vật lý riêng của GPU. Xem [artifacts/eval_summary.md](artifacts/eval_summary.md) để lấy bảng đầy đủ, và [docs/eval_notes.md](docs/eval_notes.md) để xem ba lỗi quan sát được cùng giới hạn metric.
+
 ## Cấu hình model và chỉ mục
 
 Các đường dẫn, model và số ứng viên được cấu hình trong `configs/config.yaml`. Cấu hình hiện tại dùng:

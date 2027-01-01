@@ -1,0 +1,308 @@
+{
+  "source": "data/raw/RES.xlsx",
+  "seed": 42,
+  "sample_size": 30,
+  "selection": "15 c?u c? ?i?u/Kho?n/?i?m ???c parser nh?n di?n v? 15 c?u t? nhi?n kh?ng kh?p parser; ?u ti?n s? hi?u v?n b?n kh?c nhau v? lo?i tr??ng h?p c?u h?i n?u v?n b?n kh?ng tr?ng nh?n ngu?n.",
+  "cases": [
+    {
+      "source_row": 985,
+      "query": "Theo Điều 30 Thông tư 29/2024/TT-NHNN (và liên quan đến khoản 1 Điều 49 Luật Các tổ chức tín dụng 2024), quỹ tín dụng nhân dân có những nghĩa vụ cụ thể nào về hoạt động, báo cáo và công khai thông tin?",
+      "ground_truth": "Nghĩa vụ của quỹ tín dụng nhân dân theo Thông tư 29 là gì?Căn cứ theo Điều 30 Thông tư 29/2024/TT-NHNN quy định về nghĩa vụ của quỹ tín dụng nhân dân cụ thể như sau:- Hoạt động kinh doanh theo đúng nội dung hoạt động được ghi trong Giấy phép đã được cấp.- Góp vốn tại ngân hàng hợp tác xã theo quy định của pháp luật.- Gửi tiền tại ngân hàng hợp tác xã để điều hòa vốn theo quy định của Ngân hàng Nhà nước về ngân hàng hợp tác xã.- Tham gia vào Quỹ bảo đảm an toàn hệ thống quỹ tín dụng nhân dân theo quy định của pháp luật.- Cung cấp các báo cáo cho ngân hàng hợp tác xã để phục vụ cho mục đích điều hòa vốn, kiểm tra, giám sát, kiểm toán nội bộ, quản lý Quỹ bảo đảm an toàn hệ thống quỹ tín dụng nhân dân theo các quy định nội bộ do ngân hàng hợp tác xã ban hành theo quy định của Ngân hàng Nhà nước về ngân hàng hợp tác xã.- Chịu sự kiểm tra, giám sát, kiểm toán nội bộ của ngân hàng hợp tác xã theo quy định của Ngân hàng Nhà nước về ngân hàng hợp tác xã.- Quỹ tín dụng nhân dân phải niêm yết, lưu giữ thông tin quy định tại khoản 1 Điều 49 Luật Các tổ chức tín dụng 2024 tại trụ sở chính của quỹ tín dụng nhân dân và gửi báo cáo bằng văn bản cho Ngân hàng Nhà nước chi nhánh trong thời hạn 07 ngày làm việc kể từ ngày quỹ tín dụng nhân dân nhận được thông tin cung cấp.Như vậy, định kỳ hằng năm, quỹ tín dụng nhân dân công bố thông tin quy định tại các điểm a, điểm b và điểm d khoản 1 Điều 49 Luật Các tổ chức tín dụng 2024 với Đại hội thành viên của quỹ tín dụng nhân dân.",
+      "expected_doc_refs": [
+        "29/2024/TT-NHNN"
+      ],
+      "group": "explicit_article_clause",
+      "case_id": "qa01"
+    },
+    {
+      "source_row": 231,
+      "query": "Nội dung sửa đổi liên quan đến khoản 7 Điều 7 trong Thông tư 07/2024/TT-NHNN được thể hiện thế nào sau khi Thông tư 06/2025/TT-NHNN có hiệu lực?",
+      "ground_truth": "Ngày 30/5/2025, Thống đốc Ngân hàng Nhà nước Việt Nam đã ban hành Thông tư 06/2025/TT-NHNN sửa đổi, bổ sung khoản 7 Điều 7 Thông tư 07/2024/TT-NHNN của Thống đốc Ngân hàng Nhà nước quy định về hoạt động đại lý thanh toán. Trong đó, căn cứ theo Điều 7 Thông tư 07/2024/TT-NHNN được sửa đổi, bổ sung bởi Điều 1 Thông tư 06/2025/TT-NHNN quy định nguyên tắc thực hiện hoạt động đại lý thanh toán như sau: - Hoạt động giao đại lý thanh toán phải được lập thành hợp đồng bằng văn bản giữa bên giao đại lý và bên đại lý theo quy định tại Thông tư 07/2024/TT-NHNN và các quy định pháp luật khác có liên quan. - Bên giao đại lý được giao cho bên đại lý thực hiện các nghiệp vụ quy định tại Điều 4 Thông tư 07/2024/TT-NHNN và phù hợp với nội dung ghi trong Giấy phép thành lập và hoạt động hoặc Giấy phép thành lập hoặc Quyết định quy định về tổ chức và hoạt động của cấp có thẩm quyền quyết định và văn bản sửa đổi, bổ sung Giấy phép, Quyết định (nếu có) của bên giao đại lý, bên đại lý là tổ chức tín dụng, chi nhánh ngân hàng nước ngoài. - Bên đại lý không được phép giao đại lý lại cho bên thứ ba. - Khi thực hiện nghiệp vụ quy định tại khoản 3 Điều 4 Thông tư 07/2024/TT-NHNN, bên đại lý là tổ chức khác phải mở và duy trì tài khoản thanh toán tại bên giao đại lý để thực hiện các nghiệp vụ được giao đại lý trong phạm vi số dư do bên giao đại lý và bên đại lý thỏa thuận; tài khoản thanh toán này phải được tách biệt với các tài khoản thanh toán phục vụ cho các hoạt động, mục đích khác của bên đại lý mở tại bên giao đại lý. - Bên giao đại lý thu phí của khách hàng thông qua bên đại lý theo mức phí do bên giao đại lý quy định trong từng thời kỳ. Bên giao đại lý và bên đại lý không được thu thêm các loại phí ngoài biểu phí do bên giao đại lý quy định và công bố. Biểu phí dịch vụ của bên giao đại lý phải nêu rõ các loại phí, mức phí áp dụng cho từng loại dịch vụ, phù hợp với quy định của pháp luật và được niêm yết công khai tại các điểm đại lý thanh toán và trên trang thông tin điện tử của bên đại lý (nếu có). - Bên giao đại lý và bên đại lý phải có cam kết bảo mật thông tin khách hàng phù hợp với quy định tại Luật Các tổ chức tín dụng 2024, các văn bản hướng dẫn thi hành và các quy định của pháp luật có liên quan. - Bên giao đại lý được phép ký kết hợp đồng đại lý thanh toán với tổ chức khác trên phạm vi toàn quốc. Số lượng điểm đại lý thanh toán của các tổ chức khác phải đảm bảo số lượng điểm đại lý thanh toán trên địa bàn cấp xã (không bao gồm phường) tại các tỉnh, thành phố trực thuộc trung ương chiếm trên 70% số lượng điểm đại lý thanh toán của bên giao đại lý. - Số lượng đại lý thanh toán là tổ chức tín dụng, chi nhánh ngân hàng nước ngoài do bên giao đại lý tự quyết định phù hợp với năng lực quản lý của bên giao đại lý; số lượng điểm đại lý thanh toán của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài do tổ chức tín dụng, chi nhánh ngân hàng quyết định trên cơ sở mạng lưới hoạt động của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài.",
+      "expected_doc_refs": [
+        "06/2025/TT-NHNN"
+      ],
+      "group": "explicit_article_clause",
+      "case_id": "qa02"
+    },
+    {
+      "source_row": 610,
+      "query": "Những nghĩa vụ cụ thể mà ngân hàng phải thực hiện khi triển khai Open API theo Điều 11 Thông tư 64/2024/TT-NHNN bao gồm những nội dung gì?",
+      "ground_truth": "Căn cứ theo Điều 11 Thông tư 64/2024/TT-NHNN quy định về trách nhiệm của Ngân hàng trong việc triển khai giao diện lập trình ứng dụng mở (Open API) như sau:- Hoàn thiện cơ sở hạ tầng hệ thống thông tin phục vụ triển khai Open API để sẵn sàng kết nối, xử lý dữ liệu.- Xây dựng và hoàn thiện các tài liệu hướng dẫn kết nối, xử lý dữ liệu.- Bảo đảm chất lượng dữ liệu trong quá trình triển khai Open API. Thông báo kịp thời cho bên thứ ba khi có sai lệch dữ liệu và phối hợp với bên thứ ba đính chính, hiệu chỉnh kịp thời.- Bảo đảm an toàn, an ninh mạng cho hệ thống thông tin triển khai Open API, đáp ứng tối thiểu cấp độ 3 theo quy định của Chính phủ về bảo đảm an toàn hệ thống thông tin theo cấp độ và tuân thủ quy định của Ngân hàng Nhà nước Việt Nam về an toàn hệ thống thông tin trong hoạt động ngân hàng.- Cung cấp công cụ hoặc chức năng cho phép khách hàng thực hiện:+ Tra cứu các dữ liệu mà khách hàng đồng ý cho bên thứ ba xử lý;+ Rút lại sự đồng ý của khách hàng theo quy định của pháp luật.- Thiết lập thời hạn được thực hiện truy vấn thông tin của khách hàng sau khi được khách hàng đồng ý không quá 180 ngày, trừ trường hợp có thỏa thuận khác giữa khách hàng với Ngân hàng.- Cung cấp thông tin tình hình triển khai Open API cho Ngân hàng Nhà nước Việt Nam (thông qua Cục Công nghệ thông tin) khi được yêu cầu.- Phối hợp với bên thứ ba theo thỏa thuận và với cơ quan có thẩm quyền để giải quyết vướng mắc, tranh chấp trong quá trình triển khai Open API.- Có giải pháp công nghệ giới hạn số lần truy vấn tự động thông tin của khách hàng từ bên thứ ba.- Chịu trách nhiệm lựa chọn, thẩm định, giám sát và quản lý bên thứ ba.- Thực hiện cập nhật hoặc thu hồi quyền truy cập dữ liệu của bên thứ ba khi có thay đổi theo hợp đồng.- Giám sát hoạt động truy cập:+ Có hệ thống giám sát để phát hiện và ngăn chặn các hành vi truy cập bất thường hoặc trái phép từ bên thứ ba;+ Ghi nhật ký toàn bộ việc sử dụng Open API từ bên thứ ba tối thiểu trong vòng 03 tháng và sao lưu tối thiểu 01 năm để phục vụ kiểm tra khi cần thiết. Lưu ý: Thông tư 64/2024/TT-NHNN có hiệu lực thi hành kể từ ngày 01/03/2025.",
+      "expected_doc_refs": [
+        "64/2024/TT-NHNN"
+      ],
+      "group": "explicit_article_clause",
+      "case_id": "qa03"
+    },
+    {
+      "source_row": 255,
+      "query": "Thông tư 01/2025/TT-NHNN về việc cấp giấy phép lần đầu và cấp đổi giấy phép cho quỹ tín dụng nhân dân quy định những nội dung gì, đặc biệt nguyên tắc cấp đổi giấy phép theo Điều 11 như thế nào?",
+      "ground_truth": "Ngày 29/4/2025, Ngân hàng Nhà nước Việt Nam ban hành Thông tư 01/2025/TT-NHNN năm 2025 quy định về cấp Giấy phép lần đầu, cấp đổi Giấy phép của quỹ tín dụng nhân dân. Trong đó, căn cứ theo Điều 11 Thông tư 01/2025/TT-NHNN năm 2025 quy định về nguyên tắc cấp đổi Giấy phép của quỹ tín dụng nhân dân như sau: - Ngân hàng Nhà nước Khu vực không thực hiện cấp đối đối với các nội dung hoạt dộng mà quỹ tín dụng nhân dân không được phép thực hiện theo quy định của pháp luật tại thời điểm cấp đổi. - Ngân hàng Nhà nước Khu vực điều chỉnh tên nội dung hoạt động được phép thực hiện phù hợp với quy định của Luật Các tổ chức tín dụng 2024. Giấy phép được cấp đổi theo mẫu quy định tại Phụ lục số 07 ban hành kèm theo Thông tư 01/2025/TT-NHNN năm 2025 thay thế tất cả các Giấy phép, các văn bản sửa đổi bổ sung Giấy phép có liên quan mà Ngân hàng Nhà nước đã cấp cho quỹ tín dụng nhân dân đó trước thời điểm cấp đổi. - Trường hợp quỹ tín dụng nhân dân đề nghị bổ sung nội dung hoạt động vào Giấy phép đồng thời với cấp đổi Giấy phép, Ngân hàng Nhà nước Khu vực sẽ xem xét cấp đổi Giấy phép trong đó bao gồm nội dung bổ sung theo đề nghị trên cơ sở quỹ tín dụng nhân dân đáp ứng đầy đủ hồ sơ theo quy định tại khoản 1 Điều 12 Thông tư 01/2025/TT-NHNN năm 2025. Xem chi tiết Toàn văn Thông tư 01 2025 TT NHNN 2025 về cấp Giấy phép lần đầu, cấp đổi Giấy phép của quỹ tín dụng nhân dân TẠI ĐÂY * Trên đây là thông tin Toàn văn Thông tư 01 2025 TT NHNN 2025 về cấp Giấy phép lần đầu, cấp đổi Giấy phép của quỹ tín dụng nhân dân? Toàn văn Thông tư 01 2025 TT NHNN 2025 về cấp Giấy phép lần đầu, cấp đổi Giấy phép của quỹ tín dụng nhân dân? (Hình từ Internet)",
+      "expected_doc_refs": [
+        "01/2025/TT-NHNN"
+      ],
+      "group": "explicit_article_clause",
+      "case_id": "qa04"
+    },
+    {
+      "source_row": 492,
+      "query": "Theo Khoản 1 Điều 3 của Quyết định 391/QĐ-BTC (2025), ở cấp Trung ương BHXH Việt Nam có bao nhiêu đơn vị tham mưu và danh sách các ban, trung tâm đó gồm những gì?",
+      "ground_truth": "Căn cứ tại khoản 1 Điều 3 Quyết định 391/QĐ-BTC năm 2025 quy định về Cơ cấu tổ chức Bảo hiểm xã hội Việt Nam cấp Trung ương như sau: [1] Bảo hiểm xã hội Việt Nam: có 14 đơn vị tham mưu tại Trung ương - Ban Thực hiện chính sách bảo hiểm xã hội. - Ban Thực hiện chính sách bảo hiểm y tế. - Ban Quản lý thu và phát triển người tham gia. - Ban Quản lý đầu tư quỹ. - Ban Kiểm toán nội bộ. - Ban Pháp chế. - Ban Tài chính - Kế toán. - Ban Tổ chức cán bộ. - Ban Tuyên truyền và Hỗ trợ người tham gia. - Thanh tra Bảo hiểm xã hội Việt Nam. - Văn phòng Bảo hiểm xã hội Việt Nam. - Trung tâm Công nghệ thông tin và Chuyển đổi số. - Trung tâm Lưu trữ. - Trung tâm Kiểm soát thanh toán bảo hiểm xã hội, bảo hiểm y tế điện tử. Các tổ chức quy định từ điểm a đến điểm l khoản 1 Điều 3 Quyết định 391/QĐ-BTC năm 2025 là đơn vị chuyên môn, giúp việc Giám đốc Bảo hiểm xã hội Việt Nam; các tổ chức quy định từ điểm m đến điểm o khoản 1 Điều 3 Quyết định 391/QĐ-BTC năm 2025 là đơn vị sự nghiệp công lập trực thuộc; các tổ chức quy định từ điểm k đến điểm o khoản 1 Điều 3 Quyết định 391/QĐ-BTC năm 2025 có tư cách pháp nhân, con dấu và tài khoản riêng theo quy định của pháp luật. Ban Thực hiện chính sách bảo hiểm xã hội, Ban Kiểm toán nội bộ có 4 tổ; Ban Thực hiện chính sách bảo hiểm y tế, Ban Tổ chức cán bộ, Thanh tra Bảo hiểm xã hội Việt Nam có 5 tổ; Ban Quản lý thu và phát triển người tham gia, Ban Tuyên truyền và Hỗ trợ người tham gia có 6 tổ; Ban Tài chính - Kế toán, Văn phòng Bảo hiểm xã hội Việt Nam có 7 tổ; Trung tâm lưu trữ có 3 phòng; Trung tâm Kiểm soát thanh toán bảo hiểm xã hội, bảo hiểm y tế điện tử có 5 phòng; Trung tâm Công nghệ thông tin và Chuyển đổi số có 6 phòng.",
+      "expected_doc_refs": [
+        "391/QĐ-BTC"
+      ],
+      "group": "explicit_article_clause",
+      "case_id": "qa05"
+    },
+    {
+      "source_row": 1958,
+      "query": "Những tình huống nào khiến một khoản nợ phải được nâng hạng (phân loại sang nhóm nợ có rủi ro cao hơn) theo Điều 10 Thông tư 31/2024/TT-NHNN?",
+      "ground_truth": "Khoản nợ được phân loại vào nhóm nợ có rủi ro cao hơn trong các trường hợp nào?Theo khoản 3 Điều 10 Thông tư 31/2024/TT-NHNN quy định khoản nợ được phân loại vào nhóm nợ có rủi ro cao hơn trong các trường hợp sau:(1) Các chỉ tiêu về khả năng sinh lời, khả năng thanh toán, tỷ lệ nợ trên vốn, dòng tiền dẫn đến khả năng trả nợ của khách hàng suy giảm liên tục qua 03 lần đánh giá hoặc phân loại nợ liên tục;(2) Khách hàng không cung cấp đầy đủ, kịp thời và trung thực các thông tin theo yêu cầu của ngân hàng, tổ chức tín dụng phi ngân hàng để đánh giá khả năng trả nợ của khách hàng;(3) Khoản nợ đã được phân loại vào nhóm 2, nhóm 3, nhóm 4 theo quy định tại điểm a, b khoản 3 Điều 10 Thông tư 31/2024/TT-NHNN từ 01 (một) năm trở lên nhưng không đủ điều kiện phân loại vào nhóm nợ có rủi ro thấp hơn;(4) Khoản nợ mà hành vi cấp tín dụng bị xử phạt vi phạm hành chính theo quy định của pháp luật.",
+      "expected_doc_refs": [
+        "31/2024/TT-NHNN"
+      ],
+      "group": "explicit_article_clause",
+      "case_id": "qa06"
+    },
+    {
+      "source_row": 320,
+      "query": "Theo Điều 6 của Điều lệ, những đối tượng nào được công nhận là hội viên chính thức của Hiệp hội Ngân hàng Việt Nam?",
+      "ground_truth": "Tại Điều 6 Điều lệ của Hiệp hội Ngân hàng Việt Nam bổ sung và sửa đổi ban hành kèm theo Quyết định 43/2003/QĐ-BNV quy định các tổ chức tín dụng Việt Nam, trước mắt là Ngân hàng thương mại Nhà nước, Ngân hàng thương mại cổ phẩn, Công ty tài chính của Việt Nam tán thành Điều lệ của Hiệp hội Ngân hàng, tự nguyện và có đơn xin gia nhập, được Hội đồng Hiệp hội chấp nhận, đều có thể trở thành hội viên chính thức Hiệp hội Ngân hàng.",
+      "expected_doc_refs": [
+        "43/2003/QĐ-BNV"
+      ],
+      "group": "explicit_article_clause",
+      "case_id": "qa07"
+    },
+    {
+      "source_row": 914,
+      "query": "Theo Nghị định 24/2012/NĐ-CP, những hành vi nào bị coi là vi phạm trong kinh doanh vàng và được liệt kê trong Điều 19?",
+      "ground_truth": "07 hành vi vi phạm trong hoạt động kinh doanh vàng hiện nay? Căn cứ Điều 19 Nghị định 24/2012/NĐ-CP quy định 07 hành vi vi phạm các quy định của pháp luật trong hoạt động kinh doanh vàng bao gồm: - Hoạt động sản xuất vàng trang sức, mỹ nghệ không có Giấy chứng nhận đủ điều kiện kinh doanh do Ngân hàng Nhà nước cấp. - Hoạt động kinh doanh mua, bán vàng miếng; xuất khẩu, nhập khẩu vàng nguyên liệu không có giấy phép do Ngân hàng Nhà nước cấp. - Mang theo vàng khi xuất cảnh, nhập cảnh của cá nhân vượt mức quy định không có giấy phép do Ngân hàng Nhà nước cấp. - Sử dụng vàng làm phương tiện thanh toán. - Hoạt động sản xuất vàng miếng trái với quy định tại Nghị định này. - Hoạt động kinh doanh vàng khác khi chưa được Thủ tướng Chính phủ cho phép và Ngân hàng Nhà nước cấp giấy phép. - Vi phạm các quy định khác tại Nghị định này và các quy định của pháp luật khác có liên quan.",
+      "expected_doc_refs": [
+        "24/2012/NĐ-CP"
+      ],
+      "group": "explicit_article_clause",
+      "case_id": "qa08"
+    },
+    {
+      "source_row": 1127,
+      "query": "Theo Điều 5 Nghị định 119/2024/NĐ-CP, những hành vi nào bị cấm khi tham gia thanh toán điện tử trong giao thông đường bộ?",
+      "ground_truth": "Căn cứ Điều 5 Nghị định 119/2024/NĐ-CP, thì 07 hành vi không được thực hiện trong hoạt động thanh toán điện tử giao thông đường bộ gồm:- Phá hủy, làm giả, xoá dữ liệu hoặc can thiệp nội dung thẻ đầu cuối; chuyển thẻ đầu cuối từ phương tiện tham gia giao thông này sang phương tiện tham gia giao thông khác.- Xâm nhập hoặc tìm cách xâm nhập, phá hoại, đánh cắp dữ liệu, làm thay đổi trái phép chương trình phần mềm, dữ liệu điện tử sử dụng trong thanh toán điện tử giao thông đường bộ; lợi dụng lỗi hệ thống mạng máy tính để trục lợi.- Cung cấp thông tin không trung thực trong quá trình tham gia các hoạt động thanh toán điện tử giao thông đường bộ.- Tiết lộ, cung cấp thông tin có liên quan đến dữ liệu cá nhân không đúng theo quy định của pháp luật.- Mở hoặc duy trì tài khoản giao thông nặc danh, mạo danh.- Các hành vi cố tình trốn tránh, gian lận trong thanh toán điện tử giao thông đường bộ.- Cạnh tranh không lành mạnh giữa các Nhà cung cấp dịch vụ thanh toán điện tử giao thông.",
+      "expected_doc_refs": [
+        "119/2024/NĐ-CP"
+      ],
+      "group": "explicit_article_clause",
+      "case_id": "qa09"
+    },
+    {
+      "source_row": 140,
+      "query": "Điều 3 của Thông tư 81/2025/TT-BTC (có hiệu lực từ 01/10/2025) quy định cụ thể thế nào về việc Kho bạc Nhà nước (Trung ương) mở và dùng các tài khoản thanh toán tại Sở Giao dịch Ngân hàng Nhà nước Việt Nam?",
+      "ground_truth": "Căn cứ tại Điều 3 Thông tư 81/2025/TT-BTC có hiệu lực từ 1/10/2025 quy về quản lý và sử dụng tài khoản thanh toán của Kho bạc Nhà nước tại Ngân hàng Nhà nước Việt Nam như sau: [1] Kho bạc Nhà nước (Trung ương) mở 01 tài khoản thanh toán bằng đồng Việt Nam (VND) và 01 tài khoản thanh toán bằng ngoại tệ (theo loại ngoại tệ phát sinh) tại Sở Giao dịch Ngân hàng Nhà nước Việt Nam. [2] Tài khoản thanh toán của Kho bạc Nhà nước (Trung ương) tại Sở Giao dịch Ngân hàng Nhà nước Việt Nam được sử dụng để thực hiện các giao dịch thu, chi ngân quỹ nhà nước; giao dịch điều hành số dư tài khoản (chuyển tiền giữa các tài khoản thanh toán của Kho bạc Nhà nước) để đảm bảo khả năng thanh toán của Kho bạc Nhà nước; giao dịch sử dụng ngân quỹ nhà nước tạm thời nhàn rỗi, xử lý ngân quỹ nhà nước tạm thời thiếu hụt. [3] Kho bạc Nhà nước thanh toán qua tài khoản thanh toán của Kho bạc Nhà nước (Trung ương) tại Sở Giao dịch Ngân hàng Nhà nước Việt Nam theo quy định của Thông tư số 08/2024/TT-NHNN ngày 25 tháng 6 năm 2024 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định về việc quản lý, vận hành và sử dụng Hệ thống Thanh toán điện tử liên ngân hàng Quốc gia.",
+      "expected_doc_refs": [
+        "81/2025/TT-BTC"
+      ],
+      "group": "explicit_article_clause",
+      "case_id": "qa10"
+    },
+    {
+      "source_row": 982,
+      "query": "Kể từ ngày nào Thông tư 50/2024/TT-NHNN bắt đầu có hiệu lực và các điểm, điều khoản nào được hoãn hiệu lực đến từng mốc thời gian khác nhau theo Điều 22?",
+      "ground_truth": "Căn cứ Điều 22 Thông tư 50/2024/TT-NHNN quy định cụ thể như sau: Điều 22. Hiệu lực thi hành 1. Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2025, trừ trường hợp quy định tại khoản 2, khoản 3, khoản 4 Điều này. 2. Điểm b khoản 1 Điều 4, điểm d khoản 9 Điều 7, khoản 3 và khoản 4 Điều 8 có hiệu lực thi hành kể từ ngày 01 tháng 07 năm 2025.2026. 3. Điểm b khoản 1 Điều 10 có hiệu lực thi hành kể từ ngày 01 tháng 01 năm4. 4. Điểm c khoản 5 Điều 11, điểm c khoản 7 Điều 11, điểm b (iv) khoản 1 Điều 20 có hiệu lực thi hành kể từ ngày 01 tháng 07 năm 2026. 5. Các văn bản sau đây hết hiệu lực kể từ ngày Thông tư này có hiệu lực: a) Thông tư số 35/2016/TT-NHNN ngày 29 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định về an toàn, bảo mật cho việc cung cấp dịch vụ ngân hàng trên Internet; b) Thông tư số 35/2018/TT-NHNN ngày 24 tháng 12 năm 2018 của Thống đốc Ngân hàng Nhà nước Việt Nam sửa đổi, bổ sung một số điều của Thông tư SỐ 35/2016/TT-NHNN ngày 29 tháng 12 năm 2016 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định về an toàn, bảo mật cho việc cung cấp dịch vụ ngân hàng trên Internet. 6. Bãi bỏ Điều 25 của Thông tư số 09/2020/TT-NHNN ngày 21 tháng 10 năm 2020 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định về an toàn hệ thống thông tin trong hoạt động ngân hàng. Như vậy, Thông tư 50/2024/TT-NHNN có hiệu lực thi hành kể từ 1/1/2025, trừ trường hợp: - Điểm b khoản 1 Điều 4 Thông tư 50/2024/TT-NHNN, điểm d khoản 9 Điều 7 Thông tư 50/2024/TT-NHNN, khoản 3 và khoản 4 Điều 8 Thông tư 50/2024/TT-NHNN có hiệu lực thi hành kể từ ngày 1/7/2025. - Điểm b khoản 1 Điều 10 Thông tư 50/2024/TT-NHNN có hiệu lực thi hành kể từ ngày 1/1/2026. - Điểm c khoản 5 Điều 11 Thông tư 50/2024/TT-NHNN, điểm c khoản 7 Điều 11 Thông tư 50/2024/TT-NHNN, điểm b (iv) khoản 1 Điều 20 Thông tư 50/2024/TT-NHNN có hiệu lực thi hành kể từ ngày 1/7/2026.",
+      "expected_doc_refs": [
+        "50/2024/TT-NHNN"
+      ],
+      "group": "explicit_article_clause",
+      "case_id": "qa11"
+    },
+    {
+      "source_row": 2167,
+      "query": "Cụ thể, khoản 1 Điều 17 Nghị định 52/2024/NĐ-CP liệt kê những dịch vụ nào thuộc phạm vi thanh toán thực hiện qua tài khoản thanh toán của khách hàng?",
+      "ground_truth": "Theo khoản 1 Điều 17 Nghị định 52/2024/NĐ-CP thì dịch vụ thanh toán qua tài khoản thanh toán của khách hàng gồm: - Cung ứng phương tiện thanh toán; - Thực hiện dịch vụ thanh toán: séc, lệnh chi, ủy nhiệm chi, nhờ thu, ủy nhiệm thu, thẻ ngân hàng, chuyển tiền, thu hộ, chi hộ; - Các dịch vụ thanh toán khác thực hiện theo quy định của Ngân hàng Nhà nước.",
+      "expected_doc_refs": [
+        "52/2024/NĐ-CP"
+      ],
+      "group": "explicit_article_clause",
+      "case_id": "qa12"
+    },
+    {
+      "source_row": 600,
+      "query": "Từ ngày nào Thông tư 61/2024/TT-NHNN chính thức có hiệu lực và văn bản nào bị thay thế theo quy định tại Điều 35?",
+      "ground_truth": "Căn cứ theo Điều 35 Thông tư 61/2024/TT-NHNN có quy định như sau: Điều 35. Hiệu lực thi hành 1. Thông tư này có hiệu lực thi hành từ ngày 01 tháng 04 năm 2025 2. Thông tư này thay thế Thông tư số 11/2022/TT-NHNN ngày 30/9/2022 của Thống đốc Ngân hàng Nhà nước quy định về bảo lãnh ngân hàng và Thông tư số 49/2024/TT-NHNN ngày 25/10/2024 của Thống đốc Ngân hàng Nhà nước sửa đổi, bổ sung một số điều của Thông tư 11/2022/TT-NHNN ngày 30/9/2022 của Thống đốc Ngân hàng Nhà nước quy định về bảo lãnh ngân hàng. Như vậy, Thông tư 61/2024/TT-NHNN chính thức có hiệu lực thi hành từ ngày 1/4/2025.",
+      "expected_doc_refs": [
+        "61/2024/TT-NHNN"
+      ],
+      "group": "explicit_article_clause",
+      "case_id": "qa13"
+    },
+    {
+      "source_row": 72,
+      "query": "Kho bạc Nhà nước có những nhiệm vụ cụ thể nào liên quan đến việc tiếp nhận, quản lý và kiểm soát đăng ký, sử dụng tài khoản thanh toán của các đơn vị, tổ chức tại KBNN theo quy định tại Khoản 1 Điều 6 Thông tư 18/2020/TT-BTC?",
+      "ground_truth": "Theo khoản 1 Điều 6 Thông tư 18/2020/TT-BTC quy định nhiệm vụ của Kho bạc Nhà nước việc đăng ký sử dụng tài khoản tại Kho bạc Nhà nước như sau: - Hướng dẫn các đơn vị, tổ chức thực hiện đúng chế độ đăng ký và sử dụng tài khoản tại KBNN. - Tổ chức tiếp nhận, giải quyết hồ sơ đăng ký và sử dụng tài khoản cho các đối tượng quy định tại Điều 2 Thông tư 18/2020/TT-BTC. - Hạch toán đúng tài khoản kế toán phù hợp theo từng nội dung phát sinh trên chứng từ kế toán của đơn vị giao dịch. Kịp thời ghi Có vào tài khoản của đơn vị, tổ chức các lệnh thanh toán chuyển tiền đến, nộp tiền mặt vào tài khoản; hoàn trả kịp thời các khoản tiền do sai sót, nhầm lẫn đã ghi Nợ vào tài khoản. - Lưu giữ mẫu dấu, mẫu chữ ký của chủ tài khoản, kế toán trưởng hoặc người phụ trách kế toán (trường hợp đơn vị, tổ chức thuộc đối tượng phải đăng ký chữ ký kế toán trưởng) và những người được ủy quyền để kiểm tra, đối chiếu trong quá trình sử dụng tài khoản thanh toán của đơn vị, tổ chức. - Cập nhật kịp thời các thông tin khi có thông báo thay đổi nội dung trong hồ sơ mở tài khoản thanh toán của chủ tài khoản. Bảo quản lưu trữ hồ sơ mở tài khoản và các chứng từ giao dịch qua tài khoản theo đúng quy định của pháp luật. - Đảm bảo bí mật các thông tin liên quan đến tài khoản của các đơn vị, tổ chức theo quy định của pháp luật. - Chịu trách nhiệm về những thiệt hại do sai sót hoặc bị lợi dụng, lừa đảo trên tài khoản của đơn vị, tổ chức do lỗi của KBNN. - Chấp hành đúng chế độ, nguyên tắc quản lý tài chính hiện hành đối với các đơn vị, tổ chức đăng ký và sử dụng tài khoản tại KBNN; giải quyết xử lý theo quyết định của cơ quan Nhà nước có thẩm quyền. - Kiểm tra, kiểm soát việc chấp hành chế độ tài chính, tiền tệ, chế độ đăng ký và sử dụng tài khoản tại KBNN. - Phối hợp với cơ quan Tài chính trong việc kiểm tra mã ĐVQHNS cho các đơn vị, tổ chức liên quan. - Cấp Giấy chứng nhận mã số đơn vị giao dịch với KBNN cho các đơn vị, tổ chức theo quy định tại Quyết định 990/QĐ-KBNN ngày 24/11/2008 của Tổng Giám đốc KBNN. - Thông báo số hiệu tài khoản cho đơn vị, tổ chức theo quy định tại Khoản 4 Điều 9 Thông tư 18/2020/TT-BTC. - Cung cấp đầy đủ, kịp thời sự biến động số dư tài khoản của đơn vị theo số điện thoại đơn vị đã đăng ký quy định tại khoản 1 Điều 5 Thông tư 18/2020/TT-BTC. - Trích tài khoản thanh toán các khoản chi theo chế độ quy định theo ủy quyền của chủ tài khoản. - Thực hiện sao chụp tài liệu kế toán liên quan khi có yêu cầu của đơn vị, tổ chức giao dịch theo quy định của pháp luật kế toán. - Phối hợp và phục vụ công tác kiểm toán tài khoản các chương trình, dự án ODA theo yêu cầu của nhà tài trợ đối với các tài khoản từ nguồn vốn vay, viện trợ nước ngoài do chủ dự án mở tại KBNN. - Lập Bảng thống kê các đơn vị có quan hệ với ngân sách ngừng hoạt động theo từng năm (Mẫu số 08-MSNS-BTC ban hành kèm theo Thông tư 18/2020/TT-BTC ngày 17/11/2015); đồng thời gửi cơ quan tài chính đồng cấp làm thủ tục đóng mã số ĐVQHNS (đối với mã ĐVQHNS do cơ quan tài chính cấp).",
+      "expected_doc_refs": [
+        "18/2020/TT-BTC"
+      ],
+      "group": "explicit_article_clause",
+      "case_id": "qa14"
+    },
+    {
+      "source_row": 173,
+      "query": "Kho bạc Nhà nước khu vực được giao những nhiệm vụ và quyền hạn cụ thể nào khi quản lý quỹ ngân sách nhà nước theo Điều 2 của Quyết định 925/QĐ-BTC năm 2025?",
+      "ground_truth": "Theo Điều 2 Quyết định 925/QĐ-BTC năm 2025 có quy định như sau: Điều 2. Nhiệm vụ và quyền hạn 1. Tổ chức triển khai thực hiện các văn bản quy phạm pháp luật, chiến lược, quy hoạch, chương trình, dự án, đề án thuộc phạm vi quản lý của Kho bạc Nhà nước khu vực sau khi được cấp có thẩm quyền ban hành hoặc phê duyệt và hướng dẫn của Kho bạc Nhà nước. 2. Tổ chức thực hiện công tác tuyên truyền, phổ biến, giáo dục pháp luật thuộc phạm vi quản lý của Kho bạc Nhà nước khu vực trên địa bàn quản lý theo quy định. 3. Quản lý quỹ ngân sách nhà nước, quỹ dự trữ tài chính nhà nước theo quy định của pháp luật: a) Tập trung và phản ánh đầy đủ, kịp thời các khoản thu ngân sách nhà nước; tổ chức thực hiện việc thu nộp vào quỹ ngân sách nhà nước các khoản tiền của các tổ chức và cá nhân nộp tại Kho bạc Nhà nước khu vực; thực hiện điều tiết các khoản thu cho các cấp ngân sách theo quy định của pháp luật; b) Hướng dẫn và thực hiện thanh toán, chi trả các khoản chi của ngân sách nhà nước và các nguồn vốn khác được giao trên địa bàn quản lý theo quy định của pháp luật; c) Quản lý tiền mặt (tiền Việt Nam đồng, ngoại tệ), giấy tờ có giá, vàng, bạc, đá quý, kim loại quý, tài sản khác của Nhà nước và của các đơn vị gửi tại Kho bạc Nhà nước khu vực theo quy định của pháp luật. 4. Thực hiện giao dịch thu, chi tiền mặt, kiểm tra, giám sát và thực hiện các biện pháp bảo đảm an toàn kho, quỹ tại Kho bạc Nhà nước khu vực. 5. Tổ chức thực hiện công tác kế toán ngân sách nhà nước: a) Hạch toán kế toán về thu, chi ngân sách nhà nước, các quỹ tài chính do Kho bạc Nhà nước khu vực quản lý, các khoản vay nợ, trả nợ của Chính phủ, chính quyền địa phương trên địa bàn quản lý và các hoạt động nghiệp vụ Kho bạc Nhà nước tại Kho bạc Nhà nước khu vực theo quy định; b) Báo cáo tình hình thực hiện thu, chi ngân sách nhà nước cho chính quyền địa phương các cấp, cơ quan tài chính và cơ quan nhà nước có liên quan trên địa bàn quản lý theo quy định.[...] Như vậy, các nhiệm vụ và quyền hạn của Kho bạc Nhà nước trong quản lý quỹ ngân sách nhà nước bao gồm: - Tập trung và phản ánh đầy đủ, kịp thời các khoản thu ngân sách nhà nước; tổ chức thực hiện việc thu nộp vào quỹ ngân sách nhà nước các khoản tiền của các tổ chức và cá nhân nộp tại Kho bạc Nhà nước khu vực; thực hiện điều tiết các khoản thu cho các cấp ngân sách theo quy định của pháp luật; - Hướng dẫn và thực hiện thanh toán, chi trả các khoản chi của ngân sách nhà nước và các nguồn vốn khác được giao trên địa bàn quản lý theo quy định của pháp luật; - Quản lý tiền mặt (tiền Việt Nam đồng, ngoại tệ), giấy tờ có giá, vàng, bạc, đá quý, kim loại quý, tài sản khác của Nhà nước và của các đơn vị gửi tại Kho bạc Nhà nước khu vực theo quy định của pháp luật.",
+      "expected_doc_refs": [
+        "925/QĐ-BTC"
+      ],
+      "group": "explicit_article_clause",
+      "case_id": "qa15"
+    },
+    {
+      "source_row": 1826,
+      "query": "Năm 2024, mức lãi suất ưu đãi áp dụng cho các khoản vay mua/thuê mua nhà ở xã hội là bao nhiêu và hợp đồng thuê mua nhà ở xã hội phải có thời gian thanh toán tối thiểu bao nhiêu năm?",
+      "ground_truth": "Lãi suất cho vay mua nhà ở xã hội năm 2024 là bao nhiêu?Tại Điều 1 Quyết định 486/QĐ-TTg năm 2023 có quy định về mức lãi suất cho vay mua nhà ở xã hội như sau:Điều 1. Mức lãi suất cho vay ưu đãi tại Ngân hàng Chính sách xã hội áp dụng đối với các khoản vay có dư nợ để mua, thuê mua nhà ở xã hội, xây dựng mới hoặc cải tạo sửa chữa nhà để ở theo quy định tại Điều 16 của Nghị định số 100/2015/NĐ-CP ngày 20 tháng 10 năm 2015 của Chính phủ về phát triển và quản lý nhà ở xã hội, khoản 10 Điều 1 của Nghị định số 49/2021/NĐ-CP ngày 01 tháng 4 năm 2021 của Chính phủ về sửa đổi, bổ sung một số Điều của Nghị định số 100/2015/NĐ-CP là 4,8%/năm.Ngân hàng Chính sách xã hội chịu trách nhiệm toàn diện về các nội dung, số liệu báo cáo, đề xuất.Như vậy, lãi suất cho vay mua nhà ở xã hội năm 2024 là 4,8%/năm.Lưu ý: Lãi suất cho vay mua nhà ở xã hội trên được áp dụng đến ngày 31 tháng 12 năm 2024. Thời hạn thanh toán tiền thuê mua nhà ở xã hội tối thiểu là bao nhiêu năm?Tại Điều 62 Luật Nhà ở 2014 có quy định nguyên tắc cho thuê, cho thuê mua, bán nhà ở xã hội như sau:Điều 62. Nguyên tắc cho thuê, cho thuê mua, bán nhà ở xã hội1. Việc cho thuê, cho thuê mua, bán nhà ở xã hội phải đúng quy định của Luật này; trong cùng một thời gian, mỗi đối tượng quy định tại khoản 1 Điều 50 của Luật này chỉ được thuê hoặc thuê mua hoặc mua một nhà ở xã hội; đối với học sinh tại các trường dân tộc nội trú công lập thì không phải trả tiền thuê nhà ở và các dịch vụ trong quá trình sử dụng.2. Thời hạn của hợp đồng thuê nhà ở xã hội tối thiểu là 05 năm; thời hạn thanh toán tiền thuê mua nhà ở xã hội tối thiểu là 05 năm, kể từ ngày ký hợp đồng thuê mua nhà ở.3. Bên thuê, thuê mua nhà ở xã hội không được bán, cho thuê lại, cho mượn nhà ở trong thời gian thuê, thuê mua; nếu bên thuê, thuê mua không còn nhu cầu thuê, thuê mua nhà ở thì chấm dứt hợp đồng và phải trả lại nhà ở này.4. Bên thuê mua, bên mua nhà ở xã hội không được bán lại nhà ở trong thời hạn tối thiểu là 05 năm, kể từ thời điểm thanh toán hết tiền thuê mua, tiền mua nhà ở; trường hợp trong thời hạn 05 năm, kể từ ngày bên mua, bên thuê mua đã thanh toán hết tiền mua, thuê mua nhà ở mà có nhu cầu bán nhà ở này thì chỉ được bán lại cho đơn vị quản lý nhà ở xã hội đó hoặc bán cho đối tượng thuộc diện được mua nhà ở xã hội nếu đơn vị này không mua với giá bán tối đa bằng giá bán nhà ở xã hội cùng loại tại cùng địa điểm, thời điểm bán và không phải nộp thuế thu nhập cá nhân..... Như vậy, thời hạn thanh toán tiền thuê mua nhà ở xã hội tối thiểu là 05 năm, kể từ ngày ký hợp đồng thuê mua nhà ở.",
+      "expected_doc_refs": [
+        "100/2015/NĐ-CP"
+      ],
+      "group": "natural_language",
+      "case_id": "qa16"
+    },
+    {
+      "source_row": 146,
+      "query": "Nợ quá hạn phải chịu lãi là gì và hiện nay pháp luật quy định mức lãi suất tối đa áp dụng cho nợ quá hạn là bao nhiêu?",
+      "ground_truth": "Lãi suất nợ quá hạn là gì?Hiện nay, pháp luật không có quy định nào giải thích cụ thể về lãi suất nợ quá hạn. Tuy nhiên căn cứ quy định tại khoản 5 Điều 466 Bộ luật Dân sự 2015 thì có thể hiểu rằng lãi suất nợ quá hạn là khoản tiền lãi phát sinh trên khoản nợ gốc quá hạn chưa trả tương ứng với thời gian chậm trả mà người vay phải trả cho bên cho vay tính đến thời điểm trả nợ.Lãi suất nợ quá hạn là tỷ lệ phần trăm nhất định sinh ra từ giao dịch cho vay giữa các bên khi bên vay chưa trả được nợ cho bên cho vay. Cụ thể, lãi suất sẽ được tính theo tỷ lệ phần trăm nhân với số tiền gốc chưa trả trong thời gian quá hạn mà chưa trả.Lãi suất nợ quá hạn là gì? (Hình từ Internet)Mức lãi suất nợ quá hạn tối đa hiện nay là bao nhiêu?Căn cứ tại khoản 5 Điều 466 Bộ luật Dân sự 2015 quy định như sau:Nghĩa vụ trả nợ của bên vay[...]5. Trường hợp vay có lãi mà khi đến hạn bên vay không trả hoặc trả không đầy đủ thì bên vay phải trả lãi như sau:a) Lãi trên nợ gốc theo lãi suất thỏa thuận trong hợp đồng tương ứng với thời hạn vay mà đến hạn chưa trả; trường hợp chậm trả thì còn phải trả lãi theo mức lãi suất quy định tại khoản 2 Điều 468 của Bộ luật này;b) Lãi trên nợ gốc quá hạn chưa trả bằng 150% lãi suất vay theo hợp đồng tương ứng với thời gian chậm trả, trừ trường hợp có thỏa thuận khác.Tại Điều 468 Bộ luật Dân sự 2015 quy định như sau:Lãi suất1. Lãi suất vay do các bên thỏa thuận.Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay, trừ trường hợp luật khác có liên quan quy định khác. Căn cứ tình hình thực tế và theo đề xuất của Chính phủ, Ủy ban thường vụ Quốc hội quyết định điều chỉnh mức lãi suất nói trên và báo cáo Quốc hội tại kỳ họp gần nhất.Trường hợp lãi suất theo thỏa thuận vượt quá lãi suất giới hạn được quy định tại khoản này thì mức lãi suất vượt quá không có hiệu lực.2. Trường hợp các bên có thỏa thuận về việc trả lãi, nhưng không xác định rõ lãi suất và có tranh chấp về lãi suất thì lãi suất được xác định bằng 50% mức lãi suất giới hạn quy định tại khoản 1 Điều này tại thời điểm trả nợNhư vậy, từ các quy định trên, mức lãi suất nợ quá hạn tối đa hiện nay được xác định theo các trường hợp như sau:- Lãi suất nợ quá hạn do các bên tự thỏa thuận không được vượt quá 20%/năm của khoản tiền vay.Trường hợp các bên có thỏa thuận về việc trả lãi, nhưng không xác định rõ lãi suất và có tranh chấp về lãi suất thì lãi suất nợ quá hạn tối đa là 10%/năm của khoản tiền vay.Trường hợp các bên không có sự thỏa thuận thì lãi suất quá hạn được tính bằng 150% tương đương 1,5 lãi suất vay theo hợp đồng vay.*Lưu ý rằng: Theo quy định tại Nghị quyết 01/2019/NQ-HĐTP, các tổ chức tín dụng không áp dụng quy định về giới hạn lãi suất của Bộ luật Dân sự 2015. Do đó, lãi suất nợ quá hạn mà các tổ chức tín dụng ấn định có thể vượt quá 20%/năm.Chậm trả nợ cho ngân hàng thì lãi suất được tính như thế nào?Theo quy định tại khoản 4 Điều 13 Thông tư 39/2016/TT-NHNN, khi đến hạn thanh toán mà khách hàng không trả nợ gốc và/hoặc lãi tiền vay theo thỏa thuận, thì khách hàng phải trả lãi tiền vay như sau:+ Lãi trên nợ gốc theo lãi suất cho vay đã thỏa thuận tương ứng với thời hạn vay mà đến hạn chưa trả;+ Trường hợp khách hàng không trả đúng hạn tiền lãi thì phải trả lãi chậm trả theo mức lãi suất do tổ chức tín dụng và khách hàng thỏa thuận nhưng không vượt quá 10%/năm tính trên số dư lãi chậm trả tương ứng với thời gian chậm trả;+ Trường hợp khoản nợ vay bị chuyển nợ quá hạn, thì khách hàng phải trả lãi trên dư nợ gốc bị quá hạn tương ứng với thời gian chậm trả, lãi suất áp dụng không vượt quá 150% lãi suất cho vay trong hạn tại thời điểm chuyển nợ quá hạn.Trân trọng!",
+      "expected_doc_refs": [
+        "01/2019/NQ-HĐTP"
+      ],
+      "group": "natural_language",
+      "case_id": "qa17"
+    },
+    {
+      "source_row": 1380,
+      "query": "Theo quy định, khoảng thời gian ủy thác để phát hành thư tín dụng được xác định như thế nào và kéo dài trong bao lâu?",
+      "ground_truth": "Căn cứ theo Điều 47 Thông tư 21/2024/TT-NHNN quy định về thời hạn ủy thác như sau: Điều 47. Thời hạn ủy thác Thời hạn ủy thác do bên ủy thác và bên nhận ủy thác thỏa thuận, là khoảng thời gian được tính từ thời điểm bên nhận ủy thác thực hiện phát hành thư tín dụng cho đến thời điểm bên nhận ủy thác thanh toán cho bên thụ hưởng được quy định tại hợp đồng ủy thác. Theo quy định nêu trên, thì thời hạn ủy thác phát hành thư tín dụng do bên ủy thác và bên nhận ủy thác thỏa thuận. Thời hạn ủy thác phát hành thư tín dụng là khoảng thời gian được tính từ thời điểm bên nhận ủy thác thực hiện phát hành thư tín dụng cho đến thời điểm bên nhận ủy thác thanh toán cho bên thụ hưởng được quy định tại hợp đồng ủy thác.",
+      "expected_doc_refs": [
+        "21/2024/TT-NHNN"
+      ],
+      "group": "natural_language",
+      "case_id": "qa18"
+    },
+    {
+      "source_row": 1132,
+      "query": "Những quy định pháp luật hiện hành có cho phép sinh viên, học sinh gặp khó khăn vay vốn từ Ngân hàng Chính sách xã hội không, và khoản vay đó được phép chi vào những mục đích gì?",
+      "ground_truth": "Học sinh sinh viên có được hỗ trợ vay vốn tại Ngân hàng Chính sách xã hội không?Căn cứ theo khoản 2 Điều 5 Quyết định 16/2003/QĐ-TTg quy định về phạm vi cho vay như sau:Điều 5. Phạm vi cho vay1. Hộ nghèo.2. Học sinh, sinh viên có hoàn cảnh khó khăn đang học đại học, cao đẳng, trung học chuyên nghiệp và học nghề.3. Các đối tượng cần vay vốn để giải quyết việc làm theo Nghị quyết số 120/HĐBT ngày 11 tháng 4 năm 1992 của Hội đồng Bộ trưởng (nay là Chính phủ).4. Các đối tượng chính sách đi lao động có thời hạn ở nước ngoài.5. Các tổ chức kinh tế và hộ sản xuất, kinh doanh thuộc hải đảo; thuộc khu vực II, III miền núi và thuộc Chương trình phát triển kinh tế - xã hội các xã đặc biệt khó khăn miền núi, vùng sâu, vùng xa (sau đây gọi là Chương trình 135).6. Các đối tượng khác khi có quyết định của Thủ tướng Chính phủ.Các đối tượng cho vay quy định tại Điều này gọi chung là Người vay. Căn cứ theo khoản 3 Điều 6 Quyết định 16/2003/QĐ-TTg có quy định như sau:Điều 6. Vốn cho vay được sử dụng vào các việc sau:1. Đối với hộ nghèo; hộ sản xuất kinh doanh thuộc hải đảo, thuộc khu vực II, III miền núi và các xã thuộc Chương trình 135, sử dụng vốn vay để:a) Mua sắm vật tư, thiết bị, giống cây trồng, vật nuôi, thanh toán các dịch vụ phục vụ sản xuất, kinh doanh;b) Góp vốn thực hiện các dự án hợp tác sản xuất, kinh doanh được cấp có thẩm quyền phê duyệt;c) Giải quyết một phần nhu cầu thiết yếu về: nhà ở, điện thắp sáng, nước sạch, học tập.ư2. Đối với các tổ chức kinh tế thuộc hải đảo, thuộc khu vực II, III miền núi và các xã thuộc Chương trình 135, sử dụng vốn vay để chi phí cho sản xuất, kinh doanh theo chương trình, dự án được cấp có thẩm quyền phê duyệt.3. Đối với học sinh, sinh viên có hoàn cảnh khó khăn, sử dụng vốn vay để mua sắm phương tiện học tập và các chi phí khác phục vụ cho việc học tập tại trường.4. Người vay là đối tượng chính sách đi lao động có thời hạn ở nước ngoài, sử dụng vốn vay để trả phí đào tạo, phí dịch vụ, tiền đặt cọc, vé máy bay.5. Người vay là các đối tượng khác thực hiện theo quyết định của Thủ tướng Chính phủ.6. Vốn nhận ủy thác cho vay ưu đãi được sử dụng theo hợp đồng ủy thác.Theo đó, học sinh sinh viên nếu có hoàn cảnh khó khăn đang học đại học, cao đẳng, trung học chuyên nghiệp và học nghề thì được hỗ trợ vay vốn tại Ngân hàng Chính sách xã hội, đồng thời chỉ được sử dụng vốn vay để mua sắm phương tiện học tập và các chi phí khác phục vụ cho việc học tập tại trường.",
+      "expected_doc_refs": [
+        "16/2003/QĐ-TT"
+      ],
+      "group": "natural_language",
+      "case_id": "qa19"
+    },
+    {
+      "source_row": 2192,
+      "query": "Tín phiếu của NHNN hiện được phát hành bằng những hình thức nào?",
+      "ground_truth": "Mệnh giá thấp nhất của tín phiếu Ngân hàng Nhà nước là bao nhiêu? (Hình từ Internet)Có mấy phương thức phát hành tín phiếu Ngân hàng Nhà nước?Căn cứ quy định Điều 6 Thông tư 16/2019/TT-NHNN quy định về phương thức phát hành tín phiếu Ngân hàng Nhà nước như sau:Phương thức phát hành tín phiếu Ngân hàng Nhà nước1. Tín phiếu Ngân hàng Nhà nước được phát hành theo phương thức đấu thầu hoặc phương thức bắt buộc.2. Phát hành theo phương thức đấu thầu:Việc phát hành tín phiếu Ngân hàng Nhà nước theo phương thức đấu thầu được thực hiện theo quy định của Ngân hàng Nhà nước về đấu thầu qua nghiệp vụ thị trường mở.3. Phát hành theo phương thức bắt buộc:a) Căn cứ vào mục tiêu chính sách tiền tệ trong từng thời kỳ và tình hình thực tế, Ngân hàng Nhà nước quyết định phát hành tín phiếu Ngân hàng Nhà nước theo phương thức bắt buộc đối với tổ chức tín dụng. Tổ chức tín dụng phải thực hiện mua tín phiếu Ngân hàng Nhà nước phát hành theo phương thức bắt buộc theo Quyết định của Thống đốc Ngân hàng Nhà nước;b) Trường hợp cần thiết Ngân hàng Nhà nước có thể xem xét mua lại trước hạn tín phiếu Ngân hàng Nhà nước phát hành theo phương thức bắt buộc. Thống đốc Ngân hàng Nhà nước quyết định việc mua lại trước hạn tín phiếu Ngân hàng Nhà nước phát hành theo phương thức bắt buộc.Từ quy định nêu trên cho thấy, hiện nay tín phiếu Ngân hàng Nhà nước được phát hành theo hai phương thức là phương thức đấu thầu hoặc phương thức bắt buộc.Cụ thể chi tiết từng phương thức như sau:- Phát hành theo phương thức đấu thầu:Việc phát hành tín phiếu Ngân hàng Nhà nước theo phương thức đấu thầu được thực hiện theo quy định của Ngân hàng Nhà nước về đấu thầu qua nghiệp vụ thị trường mở.- Phát hành theo phương thức bắt buộc:+ Căn cứ vào mục tiêu chính sách tiền tệ trong từng thời kỳ và tình hình thực tế, Ngân hàng Nhà nước quyết định phát hành tín phiếu Ngân hàng Nhà nước theo phương thức bắt buộc đối với tổ chức tín dụng.Tổ chức tín dụng phải thực hiện mua tín phiếu Ngân hàng Nhà nước phát hành theo phương thức bắt buộc theo Quyết định của Thống đốc Ngân hàng Nhà nước;+ Trường hợp cần thiết Ngân hàng Nhà nước có thể xem xét mua lại trước hạn tín phiếu Ngân hàng Nhà nước phát hành theo phương thức bắt buộc.Thống đốc Ngân hàng Nhà nước quyết định việc mua lại trước hạn tín phiếu Ngân hàng Nhà nước phát hành theo phương thức bắt buộc.",
+      "expected_doc_refs": [
+        "16/2019/TT-NHNN"
+      ],
+      "group": "natural_language",
+      "case_id": "qa20"
+    },
+    {
+      "source_row": 1521,
+      "query": "Trong trường hợp công dân Việt Nam đã sở hữu thẻ căn cước còn hiệu lực, cơ quan cấp tài khoản định danh điện tử phải hoàn tất việc cấp trong bao nhiêu ngày làm việc theo quy định hiện hành?",
+      "ground_truth": "Theo khoản 1 Điều 13 Nghị định 69/2024/NĐ-CP quy định về thời hạn giải quyết cấp tài khoản định danh điện tử như sau: Điều 13. Thời hạn giải quyết cấp tài khoản định danh điện tử Kể từ ngày nhận đủ hồ sơ hợp lệ theo quy định tại Nghị định này, cơ quan quản lý định danh và xác thực điện tử có trách nhiệm giải quyết cấp tài khoản định danh điện tử trong thời hạn như sau: 1. Đối với trường hợp công dân Việt Nam đã có thẻ căn cước công dân, thẻ căn cước còn hiệu lực: a) Không quá 01 ngày làm việc với trường hợp cấp tài khoản định danh điện tử mức độ 01; b) Không quá 03 ngày làm việc với trường hợp cấp tài khoản định danh điện tử mức độ 02. 2. Đối với trường hợp công dân Việt Nam có thẻ căn cước công dân đã hết hiệu lực hoặc chưa có thẻ căn cước thì không quá 07 ngày làm việc. 3. Đối với người nước ngoài: a) Không quá 01 ngày làm việc với trường hợp cấp tài khoản định danh điện tử mức độ 01; b) Không quá 03 ngày làm việc với trường hợp cấp tài khoản định danh điện tử mức độ 02 đã có thông tin về ảnh khuôn mặt, vân tay trong Cơ sở dữ liệu quốc gia về xuất nhập cảnh; c) Không quá 07 ngày làm việc với trường hợp cấp tài khoản định danh điện tử mức độ 02 nhưng chưa có thông tin về ảnh khuôn mặt, vân tay trong Cơ sở dữ liệu quốc gia về xuất nhập cảnh. 4. Đối với tổ chức: a) Không quá 03 ngày làm việc với trường hợp thông tin cần xác thực về tổ chức đã có trong cơ sở dữ liệu quốc gia, cơ sở dữ liệu chuyên ngành; b) Không quá 15 ngày với trường hợp thông tin cần xác minh về tổ chức không có trong cơ sở dữ liệu quốc gia, cơ sở dữ liệu chuyên ngành. Như vậy, thời hạn giải quyết cấp tài khoản định danh điện tử đối với trường hợp thẻ căn cước của công dân Việt Nam còn hiệu lực là: - Không quá 01 ngày làm việc với trường hợp cấp tài khoản định danh điện tử mức độ 01; - Không quá 03 ngày làm việc với trường hợp cấp tài khoản định danh điện tử mức độ 02.",
+      "expected_doc_refs": [
+        "69/2024/NĐ-CP"
+      ],
+      "group": "natural_language",
+      "case_id": "qa21"
+    },
+    {
+      "source_row": 785,
+      "query": "Theo quy định hiện hành, Ngân hàng Nhà nước giao các nhiệm vụ khoa học và công nghệ bằng những hình thức nào và trong trường hợp nào thì áp dụng việc giao trực tiếp?",
+      "ground_truth": "Phương thức giao nhiệm vụ khoa học và công nghệ của Ngân hàng Nhà nước được quy định như thế nào?Theo Điều 6 Thông tư 45/2024/TT-NHNN quy định phương thức giao nhiệm vụ khoa học và công nghệ của Ngân hàng Nhà nước như sau:- Phương thức giao nhiệm vụ khoa học và công nghệ bao gồm tuyển chọn và giao trực tiếp.- Phương thức giao trực tiếp chỉ áp dụng đối với các nhiệm vụ khoa học và công nghệ thuộc một trong các trường hợp sau:+ Nhiệm vụ khoa học và công nghệ thuộc bí mật nhà nước, đặc thù phục vụ an ninh, quốc phòng;+ Nhiệm vụ khoa học và công nghệ đột xuất;+ Nhiệm vụ khoa học và công nghệ mà chỉ có một tổ chức khoa học và công nghệ có đủ điều kiện về nhân lực, chuyên môn, trang thiết bị để thực hiện nhiệm vụ đó.- Phương thức tuyển chọn áp dụng đối với các nhiệm vụ khoa học và công nghệ không thuộc khoản 2 Điều 6 Thông tư 45/2024/TT-NHNN.",
+      "expected_doc_refs": [
+        "45/2024/TT-NHNN"
+      ],
+      "group": "natural_language",
+      "case_id": "qa22"
+    },
+    {
+      "source_row": 1327,
+      "query": "Theo quy định pháp luật hiện hành, tiền kiều hối gửi về Việt Nam có phải chịu thuế thu nhập cá nhân không và quy định pháp luật nào quy định về miễn thuế đối với khoản tiền này?",
+      "ground_truth": "Thu nhập từ kiều hối có tính thuế TNCN không?Pháp luật hiện nay chưa có quy định cụ thể về định nghĩa của kiều hối. Tuy nhiên, có thể hiểu kiều hối là khoản ngoại tệ mà người Việt Nam đang sinh sống và làm việc ở nước ngoài gửi về cho người thân hoặc bạn bè ở Việt Nam, bao gồm: tiền, vàng tiêu chuẩn quốc tế, các loại giấy tờ có giá có đơn vị ngoại tệ,...Căn cứ khoản 8 Điều 4 Luật Thuế thu nhập cá nhân 2007 quy định như sau:Điều 4. Thu nhập được miễn thuế[...]8. Thu nhập từ kiều hối.[...]Theo điểm h khoản 1 Điều 3 Thông tư 111/2013/TT-BTC được sửa đổi bởi khoản 2 Điều 12 Thông tư 92/2015/TT-BTC quy định như sau:Điều 3. Các khoản thu nhập được miễn thuế1. Căn cứ quy định tại Điều 4 của Luật Thuế thu nhập cá nhân, Điều 4 của Nghị định số 65/2013/NĐ-CP, các khoản thu nhập được miễn thuế bao gồm:[...]h) Thu nhập từ kiều hối được miễn thuế là khoản tiền cá nhân nhận được từ nước ngoài do thân nhân là người Việt Nam định cư ở nước ngoài, người Việt Nam đi lao động, công tác, học tập tại nước ngoài gửi tiền về cho thân nhân ở trong nước;Trường hợp cá nhân nhận được tiền từ nước ngoài do thân nhân là người nước ngoài gửi về đáp ứng điều kiện về khuyến khích chuyển tiền về nước theo quy định của Ngân hàng nhà nước Việt nam thì cũng được miễn thuế theo quy định tại điểm này.Căn cứ xác định thu nhập được miễn thuế tại điểm này là các giấy tờ chứng minh nguồn tiền nhận từ nước ngoài và chứng từ chi tiền của tổ chức trả hộ (nếu có).[...]Theo Điều 1 Quyết định 170/1999/QĐ-TTg có quy định:Điều 1. Chính phủ khuyến khích và tạo điều kiện để Người Việt Nam ở nước ngoài được chuyển ngoại tệ về nước phù hợp với pháp luật Việt Nam và pháp luật của các nước mà người Việt Nam sinh sống và có nhu cầu gửi tiền về nước.Người nước ngoài chuyển tiền từ nước ngoài vào Việt Nam với mục đích giúp đỡ gia đình, thân nhân, hay vì mục đích từ thiện khác cũng được khuyến khích và thực hiện như đối với Người Việt Nam ở nước ngoài theo quy định tại Quyết định này.[...]Đồng thời Điều 6 Quyết định 170/1999/QĐ-TTg cũng có quy định như sau:Điều 6. Quyền của Người thụ hưởng1. Nhận bằng ngoại tệ hoặc đồng Việt Nam theo yêu cầu.2. Trong trường hợp nhận bằng ngoại tệ, người thụ hưởng có thể bán cho các tổ chức tín dụng được phép, chuyển khoản vào tài khoản tiền gửi ngoại tệ cá nhân và được sử dụng theo các quy định hiện hành về quản lý ngoại hối, gửi tiết kiệm ngoại tệ tại các tổ chức tín dụng được phép hoặc sử dụng vào các mục đích khác theo các quy định của pháp luật Việt Nam.3. Không phải đóng thuế thu nhập đối với các khoản ngoại tệ từ nước ngoài chuyển về.[...]Như vậy, thu nhập từ kiều hối được miễn thuế TNCN là khoản tiền cá nhân nhận được từ nước ngoài do thân nhân là người Việt Nam định cư ở nước ngoài, người Việt Nam đi lao động, công tác, học tập tại nước ngoài gửi tiền về cho thân nhân ở trong nước.Ngoài ra, trường hợp cá nhân nhận được tiền từ nước ngoài do thân nhân là người nước ngoài gửi về đáp ứng điều kiện về khuyến khích chuyển tiền về nước theo quy định của Ngân hàng nhà nước Việt nam thì không phải đóng thuế thu nhập đối với các khoản ngoại tệ từ nước ngoài chuyển về theo quy định tại Quyết định 170/1999/QĐ-TTg.Thu nhập từ kiều hối có tính thuế TNCN không? (Hình từ Internet)",
+      "expected_doc_refs": [
+        "111/2013/TT-BTC"
+      ],
+      "group": "natural_language",
+      "case_id": "qa23"
+    },
+    {
+      "source_row": 1180,
+      "query": "Giới hạn tối đa về thời hạn của khoản vay đặc biệt mà Ngân hàng Nhà nước cấp cho tổ chức tín dụng đang trong tình trạng bị kiểm soát đặc biệt là bao nhiêu thời gian?",
+      "ground_truth": "Căn cứ theo Điều 11 Thông tư 37/2024/TT-NHNN quy định về thời hạn cho vay đặc biệt, gia hạn thời hạn cho vay đặc biệt như sau:\\nĐiều 11. Thời hạn cho vay đặc biệt, gia hạn thời hạn cho vay đặc biệt\\n1. Ngân hàng Nhà nước xem xét, quyết định thời hạn cho vay đặc biệt, bảo đảm dưới 12 tháng.\\n2. Ngân hàng Nhà nước xem xét việc gia hạn thời hạn cho vay đặc biệt trên cơ sở tình hình khả năng chi trả của bên vay đặc biệt hoặc phương án xử lý khoản vay đặc biệt đã vay tại phương án cơ cấu lại đang trình Ngân hàng Nhà nước (nếu có); thời gian gia hạn mỗi lần dưới 12 tháng.\\n\\nTheo quy định nêu trên, thì Ngân hàng Nhà nước xem xét, quyết định thời hạn cho vay đặc biệt, bảo đảm dưới 12 tháng.\\n\\nNgân hàng Nhà nước xem xét việc gia hạn thời hạn cho vay đặc biệt trên cơ sở tình hình khả năng chi trả của bên vay đặc biệt hoặc phương án xử lý khoản vay đặc biệt đã vay tại phương án cơ cấu lại đang trình Ngân hàng Nhà nước (nếu có); thời gian gia hạn mỗi lần dưới 12 tháng.",
+      "expected_doc_refs": [
+        "37/2024/TT-NHNN"
+      ],
+      "group": "natural_language",
+      "case_id": "qa24"
+    },
+    {
+      "source_row": 1617,
+      "query": "Theo quy định hiện hành, tổ chức tín dụng phân loại các khoản vay theo những nhóm thời hạn nào (ngắn hạn, trung hạn, dài hạn) và ranh giới thời hạn của từng nhóm là bao nhiêu?",
+      "ground_truth": "Căn cứ Điều 10 Thông tư 39/2016/TT-NHNN quy định về loại cho vay như sau: Điều 10. Loại cho vay Tổ chức tín dụng xem xét quyết định cho khách hàng vay theo các loại cho vay như sau: 1. Cho vay ngắn hạn là các khoản vay có thời hạn cho vay tối đa 01 (một) năm. 2. Cho vay trung hạn là các khoản vay có thời hạn cho vay trên 01 (một) năm và tối đa 05 (năm) năm. 3. Cho vay dài hạn là các khoản vay có thời hạn cho vay trên 05 (năm) năm. Như vậy, tổ chức tín dụng xem xét quyết định cho khách hàng vay theo các loại cho vay sau: - Cho vay ngắn hạn: thời hạn tối đa 01 năm. - Cho vay trung hạn: thời hạn trên 01 năm đến tối đa 05 năm. - Cho vay dài hạn: thời hạn trên 05 năm.",
+      "expected_doc_refs": [
+        "39/2016/TT-NHNN"
+      ],
+      "group": "natural_language",
+      "case_id": "qa25"
+    },
+    {
+      "source_row": 1901,
+      "query": "Giám định tư pháp trong lĩnh vực tiền tệ và ngân hàng bao gồm những nội dung, lĩnh vực cụ thể nào?",
+      "ground_truth": "Phạm vi giám định tư pháp trong lĩnh vực tiền tệ và ngân hàng?Căn cứ tại Điều 3 Thông tư 14/2020/TT-NHNN có quy định về phạm vi giám định tư pháp trong lĩnh vực tiền tệ và ngân hàng. Theo đó thì giám định tư pháp trong lĩnh vực tiền tệ và ngân hàng gồm giám định tư pháp về:- Tiền giấy, tiền kim loại do Ngân hàng Nhà nước phát hành;- Hoạt động ngoại hối và hoạt động kinh doanh vàng;- Hoạt động ngân hàng, bao gồm các hoạt động: cấp tín dụng, nhận tiền gửi và cung ứng dịch vụ thanh toán qua tài khoản;- Bảo hiểm tiền gửi;- Các hoạt động khác liên quan đến tiền tệ và ngân hàng thuộc chức năng quản lý nhà nước của Ngân hàng Nhà nước theo quy định của pháp luật.",
+      "expected_doc_refs": [
+        "14/2020/TT-NHNN"
+      ],
+      "group": "natural_language",
+      "case_id": "qa26"
+    },
+    {
+      "source_row": 1765,
+      "query": "Khi nào thì việc phong tỏa số dư tài khoản thanh toán được hủy bỏ, tài khoản được gỡ phong tỏa theo quy định pháp luật?",
+      "ground_truth": "Tài khoản thanh toán bị phong tỏa khi nào?Theo quy định tại khoản 1 Điều 11 Nghị định 52/2024/NĐ-CP (có hiệu lực từ 01/7/2024) thì tài khoản thanh toán bị phong tỏa một phần hoặc toàn bộ số dư trên tài khoản thanh toán trong các trường hợp sau:- Theo thỏa thuận trước giữa chủ tài khoản thanh toán và tổ chức cung ứng dịch vụ thanh toán hoặc theo yêu cầu của chủ tài khoản;- Khi có quyết định hoặc yêu cầu bằng văn bản của cơ quan có thẩm quyền theo quy định của pháp luật;- Khi tổ chức cung ứng dịch vụ thanh toán phát hiện có nhầm lẫn, sai sót khi ghi Có nhầm vào tài khoản thanh toán của khách hàng hoặc thực hiện theo yêu cầu hoàn trả lại tiền của tổ chức cung ứng dịch vụ thanh toán chuyển tiền do có nhầm lẫn, sai sót so với lệnh thanh toán của bên chuyển tiền sau khi ghi Có vào tài khoản thanh toán của khách hàng.Số tiền bị phong tỏa trên tài khoản thanh toán không được vượt quá số tiền bị nhầm lẫn, sai sót;- Khi có yêu cầu phong tỏa của một trong các chủ tài khoản thanh toán chung trừ trường hợp có thỏa thuận trước bằng văn bản giữa tổ chức cung ứng dịch vụ thanh toán và các chủ tài khoản thanh toán chung. Chấm dứt phong tỏa tài khoản thanh toán khi nào?Theo quy định tại khoản 2 Điều 11 Nghị định 52/2024/NĐ-CP thì chấm dứt phong tỏa tài khoản thanh toán được thực hiện:- Theo thỏa thuận bằng văn bản giữa chủ tài khoản thanh toán và tổ chức cung ứng dịch vụ thanh toán;- Khi có quyết định chấm dứt phong tỏa của cơ quan có thẩm quyền theo quy định của pháp luật;- Đã xử lý xong sai sót, nhầm lẫn trong thanh toán chuyển tiền quy định tại điểm c khoản 1 Điều 11 Nghị định 52/2024/NĐ-CP;- Khi có yêu cầu chấm dứt phong tỏa của tất cả các chủ tài khoản thanh toán chung hoặc theo thỏa thuận trước bằng văn bản giữa tổ chức cung ứng dịch vụ thanh toán và các chủ tài khoản thanh toán chung.",
+      "expected_doc_refs": [
+        "52/2024/NĐ-CP"
+      ],
+      "group": "natural_language",
+      "case_id": "qa27"
+    },
+    {
+      "source_row": 1602,
+      "query": "Ở tuổi nào một cá nhân được phép gia nhập làm thành viên của quỹ tín dụng nhân dân theo quy định hiện hành?",
+      "ground_truth": "Căn cứ theo khoản 1 Điều 8 Thông tư 29/2024/TT-NHNN quy định như sau: Điều 8. Điều kiện để trở thành thành viên 1. Đối với cá nhân: a) Công dân Việt Nam đủ 18 tuổi trở lên, có năng lực hành vi dân sự đầy đủ, đăng ký thường trú hoặc đăng ký tạm trú trên địa bàn hoạt động của quỹ tín dụng nhân dân. Trường hợp đăng ký tạm trú, cá nhân phải có hoạt động sản xuất, kinh doanh hoặc là người lao động làm việc trên địa bàn hoạt động của quỹ tín dụng nhân dân và phải có tài liệu chứng minh về vấn đề này; b) Cán bộ, công chức, viên chức đang làm việc tại các tổ chức, cơ quan có trụ sở chính đóng trên địa bàn hoạt động của quỹ tín dụng nhân dân; c) Không phải là người đang bị truy cứu trách nhiệm hình sự, đang phải chấp hành hình phạt tù; đang chấp hành biện pháp xử lý hành chính tại cơ sở cai nghiện bắt buộc, cơ sở giáo dục bắt buộc; đang bị Tòa án cấm đảm nhiệm chức vụ, cấm hành nghề hoặc làm công việc nhất định; người đã bị kết án từ tội phạm nghiêm trọng trở lên mà chưa được xóa án tích. Theo đó, để trở thành thành viên quỹ tín dụng nhân dân thì cá nhân phải đủ 18 tuổi trở lên và đáp ứng các điều kiện sau đây: - Là công dân Việt Nam, có năng lực hành vi dân sự đầy đủ, đăng ký thường trú hoặc đăng ký tạm trú trên địa bàn hoạt động của quỹ tín dụng nhân dân. Trường hợp đăng ký tạm trú, cá nhân phải có hoạt động sản xuất, kinh doanh hoặc là người lao động làm việc trên địa bàn hoạt động của quỹ tín dụng nhân dân và phải có tài liệu chứng minh về vấn đề này. - Cán bộ, công chức, viên chức đang làm việc tại các tổ chức, cơ quan có trụ sở chính đóng trên địa bàn hoạt động của quỹ tín dụng nhân dân. - Không phải là người đang bị truy cứu trách nhiệm hình sự, đang phải chấp hành hình phạt tù; đang chấp hành biện pháp xử lý hành chính tại cơ sở cai nghiện bắt buộc, cơ sở giáo dục bắt buộc; đang bị Tòa án cấm đảm nhiệm chức vụ, cấm hành nghề hoặc làm công việc nhất định; người đã bị kết án từ tội phạm nghiêm trọng trở lên mà chưa được xóa án tích.",
+      "expected_doc_refs": [
+        "29/2024/TT-NHNN"
+      ],
+      "group": "natural_language",
+      "case_id": "qa28"
+    },
+    {
+      "source_row": 148,
+      "query": "Những mục tiêu cụ thể mà Cơ chế thử nghiệm có kiểm soát (sandbox) trong ngành ngân hàng phải đạt được theo quy định là gì?",
+      "ground_truth": "Căn cứ theo Điều 4 Nghị định 94/2025/NĐ-CP quy định về mục tiêu của Cơ chế thử nghiệm có kiểm soát trong lĩnh vực ngân hàng cần đáp ứng cụ thể như sau: - Thúc đẩy đổi mới sáng tạo và hiện đại hóa lĩnh vực ngân hàng, qua đó hiện thực hóa mục tiêu phổ cập tài chính cho người dân và doanh nghiệp theo hướng minh bạch, thuận tiện, an toàn, hiệu quả với chi phí thấp.- Tạo lập môi trường thử nghiệm nhằm đánh giá rủi ro, chi phí, lợi ích của giải pháp Fintech; hỗ trợ xây dựng, phát triển các giải pháp Fintech phù hợp với nhu cầu thị trường, khung khổ pháp lý, quy định quản lý.- Hạn chế rủi ro xảy ra đối với khách hàng khi sử dụng các giải pháp Fintech do tổ chức tham gia Cơ chế thử nghiệm cung cấp.- Kết quả triển khai thử nghiệm giải pháp Fintech được sử dụng làm căn cứ thực tiễn để các cơ quan nhà nước có thẩm quyền nghiên cứu, xây dựng và hoàn thiện khung khổ pháp lý, quy định quản lý liên quan nếu cần thiết.",
+      "expected_doc_refs": [
+        "94/2025/NĐ-CP"
+      ],
+      "group": "natural_language",
+      "case_id": "qa29"
+    },
+    {
+      "source_row": 2132,
+      "query": "Khi ngân hàng phát hiện ủy nhiệm chi không đạt yêu cầu về tính hợp pháp, hợp lệ hoặc không đảm bảo khả năng thanh toán, bên trả tiền có được sửa đổi, bổ sung ủy nhiệm chi đó hay không?",
+      "ground_truth": "Căn cứ tại khoản 2 Điều 8 Thông tư 46/2014/TT-NHNN quy định về dịch vụ thanh toán ủy nhiệm chi như sau: Điều 8. Dịch vụ thanh toán ủy nhiệm chi...2. Quy trình thanh toán ủy nhiệm chi:...b) Kiểm soát ủy nhiệm chi...Nếu ủy nhiệm chi không hợp pháp, hợp lệ hoặc không được đảm bảo khả năng thanh toán thì ngân hàng báo cho bên trả tiền để chỉnh sửa, bổ sung hoặc trả lại cho bên trả tiền.... Như vậy, trong trường hợp phát hiện ủy nhiệm chi không hợp pháp, hợp lệ hoặc không được đảm bảo khả năng thanh toán thì ngân hàng báo cho bên trả tiền để chỉnh sửa, bổ sung hoặc trả lại cho bên trả tiền.",
+      "expected_doc_refs": [
+        "46/2014/TT-NHNN"
+      ],
+      "group": "natural_language",
+      "case_id": "qa30"
+    }
+  ]
+}
