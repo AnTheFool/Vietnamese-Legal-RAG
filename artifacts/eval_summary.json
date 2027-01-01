@@ -1,0 +1,341 @@
+{
+  "generated_at_utc": "2027-01-01T15:43:43.937513+00:00",
+  "run": {
+    "fixture": "data/eval_sample_30.json",
+    "fixture_source": "data/raw/RES.xlsx",
+    "case_count": 30,
+    "k_values": [
+      3,
+      5,
+      10
+    ],
+    "generation_top_k": 10,
+    "config": "configs/config.yaml",
+    "mode": "both"
+  },
+  "dataset_integrity": {
+    "documents": 16439,
+    "missing_validity_status": 0,
+    "missing_effective_date": 133,
+    "expected_document_coverage": {
+      "available_cases": 0,
+      "fixture_cases": 30,
+      "rate": 0.0,
+      "unavailable_expected_documents": [
+        {
+          "case_id": "qa01",
+          "expected_doc_refs": [
+            "29/2024/tt-nhnn"
+          ]
+        },
+        {
+          "case_id": "qa02",
+          "expected_doc_refs": [
+            "06/2025/tt-nhnn"
+          ]
+        },
+        {
+          "case_id": "qa03",
+          "expected_doc_refs": [
+            "64/2024/tt-nhnn"
+          ]
+        },
+        {
+          "case_id": "qa04",
+          "expected_doc_refs": [
+            "01/2025/tt-nhnn"
+          ]
+        },
+        {
+          "case_id": "qa05",
+          "expected_doc_refs": [
+            "391/qđ-btc"
+          ]
+        },
+        {
+          "case_id": "qa06",
+          "expected_doc_refs": [
+            "31/2024/tt-nhnn"
+          ]
+        },
+        {
+          "case_id": "qa07",
+          "expected_doc_refs": [
+            "43/2003/qđ-bnv"
+          ]
+        },
+        {
+          "case_id": "qa08",
+          "expected_doc_refs": [
+            "24/2012/nđ-cp"
+          ]
+        },
+        {
+          "case_id": "qa09",
+          "expected_doc_refs": [
+            "119/2024/nđ-cp"
+          ]
+        },
+        {
+          "case_id": "qa10",
+          "expected_doc_refs": [
+            "81/2025/tt-btc"
+          ]
+        },
+        {
+          "case_id": "qa11",
+          "expected_doc_refs": [
+            "50/2024/tt-nhnn"
+          ]
+        },
+        {
+          "case_id": "qa12",
+          "expected_doc_refs": [
+            "52/2024/nđ-cp"
+          ]
+        },
+        {
+          "case_id": "qa13",
+          "expected_doc_refs": [
+            "61/2024/tt-nhnn"
+          ]
+        },
+        {
+          "case_id": "qa14",
+          "expected_doc_refs": [
+            "18/2020/tt-btc"
+          ]
+        },
+        {
+          "case_id": "qa15",
+          "expected_doc_refs": [
+            "925/qđ-btc"
+          ]
+        },
+        {
+          "case_id": "qa16",
+          "expected_doc_refs": [
+            "100/2015/nđ-cp"
+          ]
+        },
+        {
+          "case_id": "qa17",
+          "expected_doc_refs": [
+            "01/2019/nq-hđtp"
+          ]
+        },
+        {
+          "case_id": "qa18",
+          "expected_doc_refs": [
+            "21/2024/tt-nhnn"
+          ]
+        },
+        {
+          "case_id": "qa19",
+          "expected_doc_refs": [
+            "16/2003/qđ-tt"
+          ]
+        },
+        {
+          "case_id": "qa20",
+          "expected_doc_refs": [
+            "16/2019/tt-nhnn"
+          ]
+        },
+        {
+          "case_id": "qa21",
+          "expected_doc_refs": [
+            "69/2024/nđ-cp"
+          ]
+        },
+        {
+          "case_id": "qa22",
+          "expected_doc_refs": [
+            "45/2024/tt-nhnn"
+          ]
+        },
+        {
+          "case_id": "qa23",
+          "expected_doc_refs": [
+            "111/2013/tt-btc"
+          ]
+        },
+        {
+          "case_id": "qa24",
+          "expected_doc_refs": [
+            "37/2024/tt-nhnn"
+          ]
+        },
+        {
+          "case_id": "qa25",
+          "expected_doc_refs": [
+            "39/2016/tt-nhnn"
+          ]
+        },
+        {
+          "case_id": "qa26",
+          "expected_doc_refs": [
+            "14/2020/tt-nhnn"
+          ]
+        },
+        {
+          "case_id": "qa27",
+          "expected_doc_refs": [
+            "52/2024/nđ-cp"
+          ]
+        },
+        {
+          "case_id": "qa28",
+          "expected_doc_refs": [
+            "29/2024/tt-nhnn"
+          ]
+        },
+        {
+          "case_id": "qa29",
+          "expected_doc_refs": [
+            "94/2025/nđ-cp"
+          ]
+        },
+        {
+          "case_id": "qa30",
+          "expected_doc_refs": [
+            "46/2014/tt-nhnn"
+          ]
+        }
+      ],
+      "note": "Recall/Hit exclude cases whose reference document is absent from the indexed corpus; this separates corpus coverage from retrieval quality."
+    }
+  },
+  "resources": {
+    "peak_process_rss_mib": 6639.2890625,
+    "gpu": {
+      "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "peak_allocated_mib": 3858.595703125,
+      "peak_reserved_mib": 4116.0
+    }
+  },
+  "configurations": {
+    "hybrid_query_parser": {
+      "successful_cases": 30,
+      "retrieval": {
+        "3": {
+          "recall_at_k": null,
+          "hit_at_k": null,
+          "cases": 0,
+          "excluded_missing_expected_doc": 30,
+          "label_coverage": {
+            "eligible_cases": 0,
+            "fixture_cases": 30,
+            "rate": 0.0
+          }
+        },
+        "5": {
+          "recall_at_k": null,
+          "hit_at_k": null,
+          "cases": 0,
+          "excluded_missing_expected_doc": 30,
+          "label_coverage": {
+            "eligible_cases": 0,
+            "fixture_cases": 30,
+            "rate": 0.0
+          }
+        },
+        "10": {
+          "recall_at_k": null,
+          "hit_at_k": null,
+          "cases": 0,
+          "excluded_missing_expected_doc": 30,
+          "label_coverage": {
+            "eligible_cases": 0,
+            "fixture_cases": 30,
+            "rate": 0.0
+          }
+        }
+      },
+      "grounding": {
+        "answers_with_citations_rate": 0.1,
+        "answers_with_citations": 3,
+        "answers": 30,
+        "missing_citation_rate": 0.25,
+        "missing_citation_markers": 1,
+        "citation_markers": 4,
+        "answers_with_missing_citations_rate": 0.03333333333333333,
+        "answers_with_missing_citations": 1
+      },
+      "data_integrity": {
+        "stale_matching_leakage": 0.3693379790940767,
+        "stale_retrieved_chunks": 106,
+        "retrieved_chunks_with_classifiable_status": 287,
+        "note": "Proxy: tỷ lệ chunk được truy xuất có status ghi rõ hết hiệu lực/bãi bỏ/không còn phù hợp; không thay thế đánh giá pháp lý theo thời điểm."
+      },
+      "systems": {
+        "latency_mean_ms": 16848.498408632924,
+        "latency_p50_ms": 16498.24996750067,
+        "latency_p95_ms": 19583.152452200193
+      },
+      "failed_cases": 0,
+      "errors": []
+    },
+    "hybrid_no_parser": {
+      "successful_cases": 30,
+      "retrieval": {
+        "3": {
+          "recall_at_k": null,
+          "hit_at_k": null,
+          "cases": 0,
+          "excluded_missing_expected_doc": 30,
+          "label_coverage": {
+            "eligible_cases": 0,
+            "fixture_cases": 30,
+            "rate": 0.0
+          }
+        },
+        "5": {
+          "recall_at_k": null,
+          "hit_at_k": null,
+          "cases": 0,
+          "excluded_missing_expected_doc": 30,
+          "label_coverage": {
+            "eligible_cases": 0,
+            "fixture_cases": 30,
+            "rate": 0.0
+          }
+        },
+        "10": {
+          "recall_at_k": null,
+          "hit_at_k": null,
+          "cases": 0,
+          "excluded_missing_expected_doc": 30,
+          "label_coverage": {
+            "eligible_cases": 0,
+            "fixture_cases": 30,
+            "rate": 0.0
+          }
+        }
+      },
+      "grounding": {
+        "answers_with_citations_rate": 0.06666666666666667,
+        "answers_with_citations": 2,
+        "answers": 30,
+        "missing_citation_rate": 0.3333333333333333,
+        "missing_citation_markers": 1,
+        "citation_markers": 3,
+        "answers_with_missing_citations_rate": 0.03333333333333333,
+        "answers_with_missing_citations": 1
+      },
+      "data_integrity": {
+        "stale_matching_leakage": 0.36585365853658536,
+        "stale_retrieved_chunks": 105,
+        "retrieved_chunks_with_classifiable_status": 287,
+        "note": "Proxy: tỷ lệ chunk được truy xuất có status ghi rõ hết hiệu lực/bãi bỏ/không còn phù hợp; không thay thế đánh giá pháp lý theo thời điểm."
+      },
+      "systems": {
+        "latency_mean_ms": 16100.455720332926,
+        "latency_p50_ms": 16126.579941501404,
+        "latency_p95_ms": 19148.29246529989
+      },
+      "failed_cases": 0,
+      "errors": []
+    }
+  }
+}
